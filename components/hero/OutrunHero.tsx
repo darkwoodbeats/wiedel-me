@@ -53,10 +53,12 @@ export function ActionArrow() {
 export default function OutrunHero() {
   return (
     <HeroFrame titleId="hero-title">
-      <p className={styles.eyebrow}>
-        Web {"//"} Design {"//"} Sound {"//"} Tech
-      </p>
-      <h1 id="hero-title" className={styles.title}>
+      {/* The page's one h1 says what the business does and where (search engines weigh it); the big
+          "From Dreams to Seen" lockup below is the slogan, set as a paragraph so it looks unchanged. */}
+      <h1 id="hero-title" className={styles.eyebrow}>
+        Web Design &amp; Development {"//"} <span className={styles.nowrap}>Lincoln &amp; Omaha, NE</span>
+      </h1>
+      <p className={styles.title}>
         {/* "From" and "to" recede into outlines, so the loud words also read as "Dreams Seen Since 2016". */}
         <span className={styles.titleLead}>
           <span className={styles.titleQuiet} data-text="From">
@@ -71,7 +73,7 @@ export default function OutrunHero() {
           <span className={styles.titleLoud}>Seen</span>
         </span>{" "}
         <span className={styles.titleBrush}>Since 2016</span>
-      </h1>
+      </p>
       <p className={styles.subtitle}>
         Celebrating 10+&nbsp;years of making dreams come true for agencies, growing businesses,
         and everyone in between.<br />

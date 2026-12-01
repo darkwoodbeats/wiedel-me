@@ -10,6 +10,7 @@ import { StickyHeader } from "@/components/site/StickyHeader";
 import { Work } from "@/components/site/Work";
 import { homeContact } from "@/lib/contact";
 import { homeServices } from "@/lib/services";
+import { businessId } from "@/lib/local";
 import { linkedinUrl, siteName, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,18 +21,36 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": businessId,
   name: siteName,
   url: siteUrl,
   logo: `${siteUrl}/img/wiedel-me-logo.svg`,
   // The crafted share image (app/opengraph-image.jpg), not the headshot: apps and search engines show this one.
   image: `${siteUrl}/opengraph-image.jpg`,
-  description: "Web design and development, graphic design, DJ and music services, and tech support for businesses and agencies.",
-  founder: { "@type": "Person", name: "Caleb Wiedel", sameAs: [linkedinUrl] },
+  description:
+    "Web design and development for businesses and agencies in Lincoln and Omaha, Nebraska: custom websites, redesigns, updates and fixes, and hosting and care plans. Also graphic design, IT help, and DJ and music services.",
+  slogan: "From dreams to seen since 2016",
+  foundingDate: "2016",
+  priceRange: "$$",
+  founder: { "@type": "Person", name: "Caleb Wiedel", jobTitle: "Web Designer & Developer", sameAs: [linkedinUrl] },
   address: { "@type": "PostalAddress", addressLocality: "Lincoln", addressRegion: "NE", addressCountry: "US" },
   areaServed: [
     { "@type": "City", name: "Lincoln, Nebraska" },
     { "@type": "City", name: "Omaha, Nebraska" },
+    { "@type": "State", name: "Nebraska" },
   ],
+  knowsAbout: ["Web design", "Web development", "Next.js", "WordPress", "Drupal", "Webflow", "Search engine optimization", "Graphic design"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web design and development", url: `${siteUrl}/web-design-lincoln-ne/` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website hosting and care plans" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Graphic and logo design" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "IT help and tech support" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "DJ and music production", url: `${siteUrl}/music/` } },
+    ],
+  },
   sameAs: [linkedinUrl],
 };
 

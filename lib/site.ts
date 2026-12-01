@@ -30,6 +30,8 @@ export const NAV_LINKS: readonly NavLink[] = [
 ];
 
 export const FOOTER_LINKS: readonly NavLink[] = [
+  { label: "Web Design Lincoln", href: "/web-design-lincoln-ne/" },
+  { label: "Web Design Omaha", href: "/web-design-omaha-ne/" },
   { label: "DJ & Music", href: "/music/" },
   { label: "LinkedIn", href: linkedinUrl },
 ];

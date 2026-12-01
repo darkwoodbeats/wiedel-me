@@ -6,14 +6,14 @@ import { gtmId, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const description =
-  "Caleb Wiedel: web design and development, graphic design, DJ and music services, and tech support for businesses and agencies in Lincoln, Omaha, and beyond.";
+  "Caleb Wiedel designs and builds fast, custom websites for businesses and agencies in Lincoln and Omaha, NE. Redesigns, fixes, and care plans from $99/month.";
 
 // wiedel.me's metadata, carried over. The icons come from app/icon.svg, app/apple-icon.png and
 // app/favicon.ico; robots.txt and sitemap.xml from app/robots.ts and app/sitemap.ts.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Wiedel.me — Web · Design · Sound · Tech | Lincoln & Omaha, NE",
+    default: "Web Design & Development in Lincoln & Omaha, NE | Wiedel.me",
     template: "%s | Wiedel.me",
   },
   description,

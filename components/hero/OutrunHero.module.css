@@ -332,6 +332,11 @@
   color: var(--cyan);
 }
 
+/* Keeps "Lincoln & Omaha, NE" on one line, so the h1 wraps after the "//" on phones. */
+.nowrap {
+  white-space: nowrap;
+}
+
 .eyebrow::before {
   content: "";
   flex: none;

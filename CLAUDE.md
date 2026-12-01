@@ -12,6 +12,15 @@ in the client's own project folder, never in this public repo.
 logo loads from `https://wiedel.me/email/wiedel-me-logo-black.png` (`public/email/`). Sent emails point at that URL,
 so never move, rename or delete it.
 
+## Local landing pages (SEO)
+
+`/web-design-lincoln-ne/` and `/web-design-omaha-ne/` (live 2026-12-01) share
+`components/site/LocalPage.tsx`; all their copy, FAQ and structured data live in `lib/local.ts`. Each city keeps its own
+wording (near-duplicate city pages read as doorway pages to Google). The home page's h1 is now the keyword line
+"Web Design & Development // Lincoln & Omaha, NE" (styled as the eyebrow); the "From Dreams to Seen" lockup is a `<p>`
+with the same classes, so it looks unchanged. The home JSON-LD has `@id` `https://wiedel.me/#business`, which the local
+pages' Service schema points to. Footer links and the sitemap list both pages.
+
 ## Planned work
 
 - **"CONTACT" calls to action between every section on the home page.** The home page
