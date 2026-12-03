@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // Search Console ownership (HTML tag method). Keep it: removing it can drop the verification.
+  verification: {
+    google: "th48M4WpWsB6RR4LjEG_PiemgYPM29YyDlnj8gYdzuY",
+  },
 };
 
 export const viewport: Viewport = {
