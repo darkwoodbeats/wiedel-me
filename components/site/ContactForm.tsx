@@ -37,6 +37,10 @@ export function ContactForm({ serviceOptions, subject }: { serviceOptions: strin
       if (response.ok) {
         form.reset();
         setStatus("success");
+        // The thank-you page is what Google Ads and GA4 count as a quote request. A full page load on
+        // purpose: URL-based conversion tags count real page loads, not client-side route changes.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+        window.location.assign("/thanks/");
         return;
       }
       // Formspree returns { errors: [{ message }] } for validation problems.
