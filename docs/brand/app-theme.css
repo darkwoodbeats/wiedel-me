@@ -1,0 +1,445 @@
+/*
+ * Wiedel.me app theme: the brand as a dark dashboard, for Tailwind v4 apps. Use this file as the app's globals.css.
+ * Copy components/hero/font-files into the app and load them with next/font/local as --font-wiedel-display,
+ * --font-wiedel-brush, --font-wiedel-sans and --font-wiedel-mono. Rules and reasoning: docs/brand/STANDARDS.md.
+ * Reference app: the Wiedel.me ops kit (price watch), src/app/globals.css.
+ */
+
+@import "tailwindcss";
+
+/*
+ * The Wiedel.me design standard, from wiedel.me's own tokens (~/Projects/wiedel-me/app/globals.css and the hero's
+ * OutrunHero.module.css): a violet-black night, chrome display type, the cyan brush script, mono HUD labels behind a
+ * lit rule, square hairline panels with the horizon glowing along their foot, and buttons with cyan and magenta
+ * corner brackets. Every Wiedel.me starter app starts here; re-skin for a client only when the client asks.
+ */
+
+@theme {
+  --color-void: #030108;
+  --color-night: #07030f;
+  --color-dusk: #0d0419;
+  --color-ink: #f3eeff;
+  --color-muted: rgb(228 218 255 / 0.7);
+  --color-faint: rgb(228 218 255 / 0.42);
+  --color-hairline: rgb(228 218 255 / 0.14);
+  --color-cyan: #62f2ff;
+  --color-cyan-deep: #38e8ff;
+  --color-magenta: #ff5cc0;
+  --color-horizon: #ff2a8c;
+  --color-horizon-core: #ffc2ea;
+  --color-halo: #4a1670;
+  --color-sky-low: #1c0729;
+  /* Two status colors the site doesn't need but a dashboard does, kept in the same sunset. */
+  --color-sun: #ffc46b;
+  --color-violet: #b69bff;
+
+  --font-display: var(--font-wiedel-display), "Arial Black", sans-serif;
+  --font-brush: var(--font-wiedel-brush), cursive;
+  --font-sans: var(--font-wiedel-sans), system-ui, sans-serif;
+  --font-mono: var(--font-wiedel-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --title-fill: linear-gradient(180deg, #ffffff 8%, #f3eeff 46%, #ffc2ea 76%, #ff5cc0 122%);
+  --title-depth: drop-shadow(0.012em 0.012em 0 #ff5cc0) drop-shadow(0.024em 0.03em 0 #4a1670)
+    drop-shadow(0.02em 0.026em 0 #1c0729) drop-shadow(0 0.02em 0.24em rgb(255 42 140 / 0.3));
+  --brush-fill: linear-gradient(180deg, #ffffff 0%, #62f2ff 42%, #38e8ff 100%);
+  --brush-depth: drop-shadow(0.035em 0.045em 0 #1c0729) drop-shadow(0 0 0.12em rgb(56 232 255 / 0.32));
+  --hud-rule: linear-gradient(90deg, rgb(228 218 255 / 0.14), transparent 35%, transparent 65%, rgb(228 218 255 / 0.14));
+}
+
+html {
+  background: var(--color-void);
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The night behind everything: violet haze up top, the horizon's pink glow low. Full-bleed, so plain gradients. */
+.night {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 85% -5%, rgb(74 22 112 / 0.45), transparent 70%),
+    radial-gradient(70% 40% at 20% 110%, rgb(255 42 140 / 0.12), transparent 70%),
+    linear-gradient(180deg, #05020c, #030108 40%);
+}
+
+::selection {
+  background: rgb(255 92 192 / 0.35);
+}
+
+@layer components {
+  /* Tabular numbers keep prices lined up. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- type ---------- */
+
+  /* The hero's eyebrow: mono caps in cyan behind a short lit rule. */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+  }
+  .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+  }
+  .eyebrow b {
+    font-weight: 400;
+    opacity: 0.55;
+  }
+
+  /* HUD label: quieter mono caps for stat labels, table heads and timestamps. */
+  .hud {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1.3;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  /* The display face, set plain. */
+  .display {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+  }
+
+  /* The hero title's chrome: white at the cap line warming into pink, with the magenta and violet extrusion.
+     Padded so background-clip never trims the italic's overhang; the margins cancel the padding. */
+  .chrome {
+    display: inline-block;
+    margin: 0 -0.1em 0 -0.14em;
+    padding: 0.04em 0.1em 0.04em 0.14em;
+    background: var(--title-fill);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: var(--title-depth);
+  }
+
+  /* ---------- surfaces ---------- */
+
+  /* Square hairline panel on the dark violet gradient. */
+  .panel {
+    position: relative;
+    border: 1px solid var(--color-hairline);
+    background:
+      radial-gradient(50% 60% at 95% 0%, rgb(74 22 112 / 0.28), transparent 70%),
+      linear-gradient(180deg, rgb(7 3 15 / 0.92), rgb(13 4 25 / 0.92));
+  }
+
+  /* The horizon glowing along a panel's foot (wiedel.me's contact panel). */
+  .horizon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(255 42 140 / 0.7) 22%, #ffc2ea 50%, rgb(255 42 140 / 0.7) 78%, transparent);
+    box-shadow: 0 0 14px rgb(255 42 140 / 0.6);
+    pointer-events: none;
+  }
+
+  /* A lit rule along the top in the tile's own color (stat tiles). */
+  .lit-top::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, currentColor, transparent 85%);
+    box-shadow: 0 0 10px currentColor;
+    opacity: 0.9;
+  }
+
+  /* Corner brackets, cyan top-left and magenta bottom-right (the primary button's, on a panel). */
+  .brackets {
+    position: relative;
+  }
+  .brackets > .bracket-tl,
+  .brackets > .bracket-br {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+  }
+  .brackets > .bracket-tl {
+    top: -5px;
+    left: -5px;
+    border-top: 1px solid var(--color-cyan);
+    border-left: 1px solid var(--color-cyan);
+  }
+  .brackets > .bracket-br {
+    right: -5px;
+    bottom: -5px;
+    border-right: 1px solid var(--color-magenta);
+    border-bottom: 1px solid var(--color-magenta);
+  }
+
+  /* Hairline row dividers inside a panel. */
+  .rows > * + * {
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  /* ---------- controls ---------- */
+
+  .btn,
+  .btn-ghost {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--color-hairline);
+    background-color: rgb(3 1 8 / 0.5);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+  }
+  .btn {
+    border-color: rgb(255 255 255 / 0.2);
+    background-image: linear-gradient(90deg, rgb(56 232 255 / 0.1), rgb(255 60 176 / 0.12));
+  }
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 0 solid;
+    transition: transform 0.35s ease;
+  }
+  .btn::before {
+    top: -4px;
+    left: -4px;
+    border-color: var(--color-cyan);
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .btn::after {
+    right: -4px;
+    bottom: -4px;
+    border-color: var(--color-magenta);
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+  .btn:hover {
+    border-color: rgb(255 255 255 / 0.34);
+    background-image: linear-gradient(90deg, rgb(56 232 255 / 0.18), rgb(255 60 176 / 0.2));
+    box-shadow: 0 0 36px rgb(255 60 176 / 0.16), inset 0 0 20px rgb(56 232 255 / 0.06);
+  }
+  .btn:hover::before {
+    transform: translate(-3px, -3px);
+  }
+  .btn:hover::after {
+    transform: translate(3px, 3px);
+  }
+  .btn-ghost {
+    color: var(--color-muted);
+  }
+  .btn-ghost:hover {
+    border-color: rgb(255 255 255 / 0.3);
+    color: var(--color-ink);
+  }
+  .btn:disabled,
+  .btn-ghost:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+  .btn:focus-visible,
+  .btn-ghost:focus-visible,
+  .field:focus-visible {
+    outline: 1px solid var(--color-cyan);
+    outline-offset: 4px;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 0;
+    background: rgb(3 1 8 / 0.7);
+    font: inherit;
+    font-size: 16px;
+    color: var(--color-ink);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .field::placeholder {
+    color: var(--color-faint);
+  }
+  .field:focus {
+    outline: none;
+    border-color: rgb(98 242 255 / 0.6);
+    box-shadow: 0 0 0 1px rgb(98 242 255 / 0.25), 0 0 18px rgb(98 242 255 / 0.12);
+  }
+
+  /* File picker in the same language. */
+  .file-field {
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+  .file-field::file-selector-button {
+    margin-right: 14px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--color-hairline);
+    background: rgb(3 1 8 / 0.7);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .file-field::file-selector-button:hover {
+    border-color: rgb(98 242 255 / 0.5);
+  }
+
+  /* Status chip: mono caps in its color, with a faint fill and hairline of the same color. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding: 3px 8px;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Links inside copy. */
+  .link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: rgb(98 242 255 / 0.5);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.25s ease, color 0.25s ease;
+  }
+  .link:hover {
+    color: var(--color-cyan);
+    text-decoration-color: var(--color-cyan);
+  }
+
+  /* Table in the HUD language. */
+  .data-table {
+    width: 100%;
+    font-size: 14px;
+  }
+  .data-table thead th {
+    padding: 12px 16px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-faint);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .data-table tbody td {
+    padding: 12px 16px;
+    vertical-align: top;
+  }
+  .data-table tbody tr + tr td {
+    border-top: 1px solid var(--color-hairline);
+  }
+  .data-table tbody tr:hover td {
+    background: rgb(98 242 255 / 0.025);
+  }
+}
+
+/* ---------- the Wiedel.me wordmark (SiteHeader.tsx on wiedel.me) ---------- */
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.wordmark-word {
+  margin-left: -0.14em;
+  padding: 0 0.1em 0 0.14em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  background: var(--title-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--title-depth);
+}
+.wordmark-brush {
+  position: relative;
+  top: 0.17em;
+  margin-left: -0.6em;
+  padding: 0 0.12em 0 0.24em;
+  font-family: var(--font-brush);
+  font-size: 2.1em;
+  line-height: 0.66;
+  text-transform: none;
+  background: var(--brush-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--brush-depth);
+  transform: rotate(-5deg);
+  transform-origin: 0 80%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,5 +1,13 @@
 @AGENTS.md
 
+## Brand standards: everything Wiedel.me makes
+
+`docs/brand/STANDARDS.md` is the reference for the Wiedel.me look and voice across the site, client-site credits,
+quotes, invoices, reports, email, text messages and the apps and dashboards built for clients. Read it before making
+anything that carries the Wiedel.me name. New apps and demos start from `docs/brand/app-theme.css` (the dark dashboard
+theme) and the fonts in `components/hero/font-files/`, never from default framework styling. When a standard changes,
+update that file in the same commit.
+
 ## Quotes, invoices and reports
 
 Wiedel.me client documents (Letter PDFs on the wiedel.me letterhead, in the site's fonts) are built with

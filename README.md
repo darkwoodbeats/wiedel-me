@@ -12,6 +12,12 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
+## Brand standards
+
+The Wiedel.me look and voice for everything (this site, client-site credits, quotes and invoices, email, text
+messages, client apps and dashboards) is written down in [`docs/brand/STANDARDS.md`](docs/brand/STANDARDS.md), with a
+drop-in dashboard theme in [`docs/brand/app-theme.css`](docs/brand/app-theme.css).
+
 ## Where things live
 
 ```text
