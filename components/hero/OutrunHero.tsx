@@ -56,7 +56,10 @@ export default function OutrunHero() {
       {/* The page's one h1 says what the business does and where (search engines weigh it); the big
           "From Dreams to Seen" lockup below is the slogan, set as a paragraph so it looks unchanged. */}
       <h1 id="hero-title" className={styles.eyebrow}>
-        Web Design &amp; Development {"//"} <span className={styles.nowrap}>Lincoln &amp; Omaha, NE</span>
+        {/* One text run beside the rule, so the line wraps as a sentence, after the "//". */}
+        <span>
+          Web Design &amp; Development {"//"} <span className={styles.nowrap}>Lincoln &amp; Omaha, NE</span>
+        </span>
       </h1>
       <p className={styles.title}>
         {/* "From" and "to" recede into outlines, so the loud words also read as "Dreams Seen Since 2016". */}
