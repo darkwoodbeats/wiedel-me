@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Reference copies of the Wiedel.me app kit (docs/brand/app-kit); they import paths from that app, not this one.
+    "docs/brand/app-kit/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

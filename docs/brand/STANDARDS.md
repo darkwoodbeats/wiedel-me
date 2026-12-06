@@ -96,15 +96,34 @@ Anything Wiedel.me builds that a client logs into (ops tools, AI systems, demos)
 sleek dark dashboard, never default framework styling. Re-skin for a client only when the client asks for their own
 brand.
 
-- Layout: a sidebar on wide screens (eyebrow + the client's name in chrome, numbered links, status and the credit at the
-  foot); a dark tab bar on phones. Check every page at 390px wide and on desktop.
-- Page head: eyebrow, then one chrome title, then one plain sentence.
-- Stat tiles: mono label, the number in Wiedel Display, a lit top rule in the tile's status color.
-- Status colors: magenta = costs more / bad, cyan = costs less / good, sun = deal or demo, horizon = needs a person.
-- The Wiedel.me credit (W mark + "Designed and built by Wiedel.me") in the sidebar foot or page foot.
-- Drop-in theme: [`app-theme.css`](app-theme.css) in this folder holds the Tailwind v4 tokens and every component class
-  (`.panel`, `.horizon`, `.brackets`, `.eyebrow`, `.hud`, `.chrome`, `.display`, `.btn`, `.btn-ghost`, `.field`, `.chip`,
-  `.data-table`, the wordmark). Copy it into a new app's `globals.css` along with the font files.
+**Start from the app kit:** [`app-kit/`](app-kit/README.md) has the reference components, the page shell, screenshots
+of every screen, and the steps to set up a new app. [`app-theme.css`](app-theme.css) is its `globals.css`: the Tailwind v4
+tokens and every component class (`.panel`, `.horizon`, `.brackets`, `.eyebrow`, `.hud`, `.chrome`, `.display`, `.btn`,
+`.btn-ghost`, `.field`, `.chip`, `.data-table`, the wordmark).
+
+![The dashboard](app-kit/screens/desktop-today.png)
+
+- **Shell.** Desktop: a 264px sidebar with the app's name in a mono eyebrow, the client's name in chrome Wiedel
+  Display, numbered links (`01 TODAY`, mono number + Mona Sans caps; the active one boxed with a cyan edge glow), then
+  status and the credit at the foot. Phones: a sticky header with the client's name, and a dark glass tab bar with a
+  cyan lit line over the active tab. Content max width about 72rem.
+- **Page head.** Eyebrow (`TODAY // SUNDAY, DECEMBER 6`), then one chrome title in caps, then one plain sentence.
+- **Stat row.** Four tiles (two across on phones): mono label, the number in Wiedel Display, a short mono note, and a lit
+  top rule in the tile's status color.
+- **Two columns on desktop:** the main feed or table on the left, a 380px side column on the right for the thing the
+  person acts on next (a message preview, a form). On phones, the action column comes first.
+- **Feeds and tables** sit in one panel with hairline rows: a status chip, one line of copy, and a mono timestamp line
+  with dimmed `//` separators.
+- **Status colors:** magenta = costs more or bad, cyan = costs less or good, sun = deal or demo, violet = a better
+  option, horizon pink = needs a person.
+- **Big numbers** in Wiedel Display; prices in long tables in tabular figures.
+- **Message previews** show the message the way it reads on a phone (summary, grouped sections, amounts lined up), with
+  the exact characters that get sent behind a "+ Exact text" toggle and the SMS segment count.
+- **Demo or setup states** use a thin sun-colored HUD strip under the header, never a pop-up.
+- **Empty states** are a dashed hairline box with one plain sentence.
+- **The Wiedel.me credit** (W mark + "Designed and built by Wiedel.me") in the sidebar foot, and at the page foot on
+  phones.
+- Check every page at 390px wide and on desktop, in Safari as well as Chrome.
 
 ## 8. Quotes, invoices and reports
 
