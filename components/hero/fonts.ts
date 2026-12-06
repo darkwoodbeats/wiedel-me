@@ -5,8 +5,8 @@ import localFont from "next/font/local";
  * calls Google Fonts. Through next/font/google, builds failed now and then: Google sometimes answers
  * with fonts.gstatic.com/l/font?kit=...&skey=... URLs, and Turbopack can't parse the `&`
  * ("next/font/google queries have exactly one entry"). It has failed deploy builds on GitHub
- * Actions, which fetch fonts fresh on every run. Mona Sans, Mr Dafoe and IBM Plex Mono are byte for
- * byte the latin files Google Fonts serves.
+ * Actions, which fetch fonts fresh on every run. Mona Sans, Mr Dafoe and Hubot Sans Expanded Medium are
+ * byte for byte the latin files Google Fonts serves.
  */
 
 /**
@@ -55,14 +55,19 @@ export const sansFont = localFont({
   display: "swap",
 });
 
-/** Metadata only: HUD labels, the eyebrow, the disclaimer. IBM Plex Mono (SIL OFL 1.1). */
-export const monoFont = localFont({
-  src: [
-    { path: "./font-files/IBMPlexMono-Regular-Latin.woff2", weight: "400", style: "normal" },
-    { path: "./font-files/IBMPlexMono-Medium-Latin.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--hero-font-mono",
+/**
+ * Labels: HUD labels, the eyebrow, the disclaimer, numbered steps. Hubot Sans Expanded Medium (GitHub, SIL OFL 1.1),
+ * the text weight of the title's own family, chosen 2026-12-06 over IBM Plex Mono: wider, more readable on every
+ * screen, and of a piece with the display face. One static cut (the file Google Fonts serves for wdth 125, wght 500),
+ * so every label renders at 500 whatever weight a rule asks for. It has tabular figures (`tnum`) for amounts.
+ */
+export const labelFont = localFont({
+  src: "./font-files/HubotSansExpanded-Medium-Latin.woff2",
+  weight: "500",
+  style: "normal",
+  variable: "--hero-font-label",
   display: "swap",
+  fallback: ["Arial", "Helvetica", "sans-serif"],
 });
 
-export const heroFontVariables = `${displayFont.variable} ${brushFont.variable} ${sansFont.variable} ${monoFont.variable}`;
+export const heroFontVariables = `${displayFont.variable} ${brushFont.variable} ${sansFont.variable} ${labelFont.variable}`;

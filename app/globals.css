@@ -29,7 +29,8 @@
   --halo: #4a1670;
   --sky-low: #1c0729;
   --cyan-deep: #38e8ff;
-  --mono: var(--hero-font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The label face (named --mono from when it was IBM Plex Mono): Hubot Sans Expanded Medium since 2026-12-06. */
+  --mono: var(--hero-font-label), Arial, Helvetica, sans-serif;
 
   /*
    * The title treatments, shared by the headline and the header wordmark. The shadow offsets are
