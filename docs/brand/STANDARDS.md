@@ -58,10 +58,10 @@ Fonts at build time.
 | **Wiedel Display** (Hubot Sans Expanded Black Italic, overlaps merged, renamed) | Titles and big numbers, all caps, tight leading (0.92) |
 | **Mr Dafoe** | Only the wordmark's ".me" and the odd hand-painted line. Anywhere else it stops being an accent |
 | **Mona Sans** (400 to 600) | Everything people read |
-| **IBM Plex Mono** (400, 500) | Labels, eyebrows, table heads, timestamps: the HUD |
+| **Hubot Sans Expanded Medium** (500) | Labels, eyebrows, table heads, timestamps, chips: the HUD. Chosen 2026-12-06 over IBM Plex Mono: wider, readable on every screen, the same family as the titles |
 
-Wiedel Display draws its zero with a slash. That's on brand for titles and counts; when a figure must be read at a
-glance by a client (prices in a table), Mona Sans with tabular numbers is the safer choice.
+Wiedel Display and Hubot Sans both draw the zero with a slash. That's on brand for titles, labels and counts; when a
+figure must be read at a glance by a client (prices in a long table), Mona Sans with tabular numbers is the safer choice.
 
 ## 5. Signature treatments
 

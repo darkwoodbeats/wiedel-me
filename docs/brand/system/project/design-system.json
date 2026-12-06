@@ -1,0 +1,168 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Code": {
+      "files": {},
+      "name": "Code",
+      "order": [],
+      "tile": "s"
+    },
+    "Logos": {
+      "files": {
+        "wiedel-mark-black.svg": {
+          "blob": "009e7f2c1204e83d6a4b954b306b722d",
+          "name": "wiedel-mark-black.svg",
+          "size": 354,
+          "type": "image/svg+xml"
+        },
+        "wiedel-mark-light.svg": {
+          "blob": "ac4e9dfc8fca9c58d1d737e952cc56ae",
+          "name": "wiedel-mark-light.svg",
+          "size": 354,
+          "type": "image/svg+xml"
+        },
+        "wiedel-me-app-icon.png": {
+          "blob": "652bb94c2e5359df2ee7c44f70c7ecd6",
+          "name": "wiedel-me-app-icon.png",
+          "size": 3592,
+          "type": "image/png"
+        },
+        "wiedel-me-app-icon.svg": {
+          "blob": "255c35c98370a809c24e8fdf73728932",
+          "name": "wiedel-me-app-icon.svg",
+          "size": 589,
+          "type": "image/svg+xml"
+        },
+        "wiedel-me-email-logo.png": {
+          "blob": "101267408d20505ec0840de92dff1f37",
+          "name": "wiedel-me-email-logo.png",
+          "size": 3470,
+          "type": "image/png"
+        },
+        "wiedel-me-wordmark-print-transparent.png": {
+          "blob": "112e9d1552102887c1526374adeea253",
+          "name": "wiedel-me-wordmark-print-transparent.png",
+          "size": 24493,
+          "type": "image/png"
+        },
+        "wiedel-me-wordmark-print-white-bg.png": {
+          "blob": "e97f017d2c629120cab88e599cd10573",
+          "name": "wiedel-me-wordmark-print-white-bg.png",
+          "size": 30530,
+          "type": "image/png"
+        },
+        "wiedel-me-wordmark-print.pdf": {
+          "blob": "861c4c71987dd1a60b51b8331a320e84",
+          "name": "wiedel-me-wordmark-print.pdf",
+          "size": 3985,
+          "type": "application/pdf"
+        },
+        "wiedel-me-wordmark-print.svg": {
+          "blob": "a4017ee929ba51286a6eef75e01ea17b",
+          "name": "wiedel-me-wordmark-print.svg",
+          "size": 9750,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "wiedel-me-wordmark-print.svg",
+        "wiedel-me-wordmark-print.pdf",
+        "wiedel-me-wordmark-print-transparent.png",
+        "wiedel-me-wordmark-print-white-bg.png",
+        "wiedel-mark-light.svg",
+        "wiedel-mark-black.svg",
+        "wiedel-me-app-icon.svg",
+        "wiedel-me-app-icon.png",
+        "wiedel-me-email-logo.png"
+      ]
+    },
+    "Screens": {
+      "files": {
+        "desktop-activity.png": {
+          "blob": "9707e21bc5e00465e754407b8305b652",
+          "name": "desktop-activity.png",
+          "size": 294740,
+          "type": "image/png"
+        },
+        "desktop-check.png": {
+          "blob": "c70e1903e57cf831a920c3216eb9cb4c",
+          "name": "desktop-check.png",
+          "size": 188531,
+          "type": "image/png"
+        },
+        "desktop-item.png": {
+          "blob": "a99b39e58620e65e65047dfc5507c049",
+          "name": "desktop-item.png",
+          "size": 259593,
+          "type": "image/png"
+        },
+        "desktop-prices.png": {
+          "blob": "3b95ba0a350826365567895953b4bae4",
+          "name": "desktop-prices.png",
+          "size": 261916,
+          "type": "image/png"
+        },
+        "desktop-today.png": {
+          "blob": "adcc8c372a3e870d3d56ae742a157d16",
+          "name": "desktop-today.png",
+          "size": 407328,
+          "type": "image/png"
+        },
+        "phone-prices.png": {
+          "blob": "e0cfa384389d847dae7cdd3e94faeb88",
+          "name": "phone-prices.png",
+          "size": 329066,
+          "type": "image/png"
+        },
+        "phone-today.png": {
+          "blob": "6c618f97d505042a067e1505d6878662",
+          "name": "phone-today.png",
+          "size": 332476,
+          "type": "image/png"
+        }
+      },
+      "name": "Screens",
+      "order": [
+        "desktop-today.png",
+        "desktop-prices.png",
+        "desktop-item.png",
+        "desktop-check.png",
+        "desktop-activity.png",
+        "phone-today.png",
+        "phone-prices.png"
+      ],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-06T23:18:32Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/apps.md",
+      "project/client-sites.md",
+      "project/documents.md",
+      "project/messages.md"
+    ]
+  },
+  "groups": [
+    "Logos",
+    "Screens",
+    "Code"
+  ],
+  "lastChange": {
+    "by": "Caleb Wiedel",
+    "at": "2026-12-06T23:31:23Z",
+    "via": "Claude Code",
+    "note": "Label face changed from IBM Plex Mono to Hubot Sans Expanded Medium; screens retaken."
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "WiedelMe",
+  "sections": {},
+  "title": "Wiedel.me"
+}

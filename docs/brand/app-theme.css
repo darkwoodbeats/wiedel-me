@@ -1,8 +1,8 @@
 /*
  * Wiedel.me app theme: the brand as a dark dashboard, for Tailwind v4 apps. Use this file as the app's globals.css.
  * Copy components/hero/font-files into the app and load them with next/font/local as --font-wiedel-display,
- * --font-wiedel-brush, --font-wiedel-sans and --font-wiedel-mono. Rules and reasoning: docs/brand/STANDARDS.md.
- * Reference app: the Wiedel.me ops kit (price watch), src/app/globals.css.
+ * --font-wiedel-brush, --font-wiedel-sans and --font-wiedel-label (see app-kit/brand/fonts.ts). Rules and reasoning:
+ * docs/brand/STANDARDS.md. Reference app: the Wiedel.me ops kit (price watch), src/app/globals.css.
  */
 
 @import "tailwindcss";
@@ -36,7 +36,8 @@
   --font-display: var(--font-wiedel-display), "Arial Black", sans-serif;
   --font-brush: var(--font-wiedel-brush), cursive;
   --font-sans: var(--font-wiedel-sans), system-ui, sans-serif;
-  --font-mono: var(--font-wiedel-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The label face (still called "mono" so `font-mono` keeps working): Hubot Sans Expanded Medium. */
+  --font-mono: var(--font-wiedel-label), Arial, Helvetica, sans-serif;
 }
 
 :root {

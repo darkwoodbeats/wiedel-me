@@ -1,0 +1,63 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wiedel.me</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--void); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; height: 288px; width: 960px; overflow: hidden; background: var(--void); }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .halo { fill: var(--halo); }
+  .horizon { fill: var(--horizon); }
+  .magenta { fill: var(--magenta); }
+  .cyan { fill: var(--cyan); }
+  .core { fill: var(--horizon-core); }
+  .br-c { fill: var(--cyan); }
+  .br-m { fill: var(--magenta); }
+  .words { position: absolute; left: var(--space-8); bottom: 28px; max-width: 440px; }
+  .name { margin: 0; line-height: 0.95; }
+  .name .wordmark { font-size: 58px; }
+  .tag { margin: 22px 0 0 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 480 288" width="480" height="288">
+      <!--
+        blocks      horizon 96×320 slab bled off top and bottom (the brand's warm signal) · halo 160×232 (the violet night) · magenta 128×128 bled off the top · cyan 176×16 band bled off the right (the HUD's lit rule) · horizon-core 64×64 (the tint) · halo 112×128 bled off the right and bottom; ≈40% of 960×288
+        arrangement a flush modular grid of square blocks, space-4 gutters, the slab first and tallest, the band crossing the right column like a lit rule
+        pattern     corner brackets, cyan top-left and magenta bottom-right, from "Corner brackets mark the primary button and the single most important panel": six pairs, 16px arms, 2px weight, set 6px off the corners of four blocks
+        scales      sides in space-4 multiples; gutters space-4; bracket arms space-4; corners radius-none (square everywhere)
+      -->
+      <rect class="halo" x="16" y="56" width="160" height="232" rx="0"/>
+      <rect class="horizon" x="192" y="-16" width="96" height="320" rx="0"/>
+      <rect class="magenta" x="304" y="-8" width="128" height="128" rx="0"/>
+      <rect class="cyan" x="304" y="136" width="176" height="16" rx="0"/>
+      <rect class="core" x="304" y="168" width="64" height="64" rx="0"/>
+      <rect class="halo" x="384" y="168" width="112" height="128" rx="0"/>
+
+      <!-- bracket pairs: halo block -->
+      <rect class="br-c" x="10" y="50" width="16" height="2"/><rect class="br-c" x="10" y="50" width="2" height="16"/>
+      <!-- horizon-core tint -->
+      <rect class="br-c" x="298" y="162" width="16" height="2"/><rect class="br-c" x="298" y="162" width="2" height="16"/>
+      <rect class="br-m" x="358" y="236" width="16" height="2"/><rect class="br-m" x="372" y="222" width="2" height="16"/>
+      <!-- magenta block, foot -->
+      <rect class="br-m" x="422" y="124" width="16" height="2"/><rect class="br-m" x="436" y="110" width="2" height="16"/>
+      <!-- the slab, cut into the ground beside it -->
+      <rect class="br-c" x="186" y="24" width="16" height="2"/><rect class="br-c" x="186" y="24" width="2" height="16"/>
+      <rect class="br-m" x="278" y="262" width="16" height="2"/><rect class="br-m" x="292" y="248" width="2" height="16"/>
+      <!-- right halo block -->
+      <rect class="br-c" x="378" y="250" width="16" height="2"/><rect class="br-c" x="378" y="250" width="2" height="16"/>
+    </svg>
+  </div>
+  <div class="words">
+    <h1 class="name"><span class="wordmark"><span class="wordmark-word">Wiedel</span><span class="wordmark-brush">.me</span></span></h1>
+    <p class="tag">From dreams to seen. Web, design, sound and tech from Lincoln, Nebraska, since 2016.</p>
+  </div>
+</div>
+</body>
+</html>

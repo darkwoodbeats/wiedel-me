@@ -17,7 +17,8 @@ For Next.js 16 + Tailwind v4 with a `src/` folder and the `@/*` alias pointing a
 
 1. **Theme:** use [`../app-theme.css`](../app-theme.css) as `src/app/globals.css`.
 2. **Fonts:** copy `components/hero/font-files/` (in this repo) to `src/brand/font-files/`, then copy `brand/fonts.ts`
-   and `brand/wordmark.tsx` here to `src/brand/`.
+   and `brand/wordmark.tsx` here to `src/brand/`. Labels use Hubot Sans Expanded Medium; the Tailwind class is still
+   `font-mono`.
 3. **Components:** copy `components/ui.tsx`, `nav.tsx` and `sparkline.tsx` to `src/components/`. These are generic.
 4. **Shell:** use `app/layout.tsx` as the pattern for the root layout (sidebar on desktop, sticky header and tab bar on
    phones, the credit at the foot). Swap its data calls (`config`, `isOwner`, `pendingReviewCount`) for the new app's.
