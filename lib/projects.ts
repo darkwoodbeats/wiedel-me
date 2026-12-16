@@ -74,7 +74,6 @@ export const projects: Project[] = [
   { title: "Hughes Brothers", sector: "Electric Utility Products", url: "https://www.hughesbros.com", slug: "hughesbros", logo: "/img/project_logos/hughesbros.png", logoWidth: 441, inWork: false, inStrip: false },
   { title: "Nebraska Civic Engagement Table", sector: "Community Nonprofit", url: "https://www.nebraskatable.org", slug: "nebraskatable", logo: "/img/project_logos/nebraskatable.svg", logoWidth: 270, inWork: false },
   { title: "Electric Drive Transportation Association", sector: "Transportation Electrification", url: "https://electricdrive.org", slug: "electricdrive", logo: "/img/project_logos/electricdrive.png", logoWidth: 247, inWork: false, inStrip: false },
-  { title: "York General", sector: "Healthcare System", url: "https://www.yorkgeneral.org", slug: "yorkgeneral", logo: "/img/project_logos/yorkgeneral.png", logoWidth: 636, inWork: false },
   { title: "Bruning Bank", sector: "Community Banking", url: "https://www.bruningbank.com", slug: "bruningbank", logo: "/img/project_logos/bruningbank.png", logoWidth: 444, inWork: false },
   { title: "Holdrege Area Chamber of Commerce", sector: "Chamber of Commerce", url: "https://www.holdregechamber.com", slug: "holdregechamber", logo: "/img/project_logos/holdregechamber.png", logoWidth: 565, inWork: false },
   { title: "Rivers Metal Products", sector: "Custom Metal Fabrication", url: "https://www.riversmetal.com", slug: "riversmetal", logo: "/img/project_logos/riversmetal.png", logoWidth: 367, inWork: false, inStrip: false },
