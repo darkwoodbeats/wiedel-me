@@ -258,11 +258,14 @@ section.contact {
   box-shadow: 0 0 10px rgb(98 242 255 / 0.7);
 }
 
-/* All three lit: the meter turns to the horizon's pink, the color of the send button's edge. */
+/*
+ * All three lit: the meter turns from cyan to a greener cyan, so a finished form reads as "good to
+ * go". Pink reads as an error here, so it stays out of the meter.
+ */
 .meter[data-ready] i {
-  border-color: var(--magenta);
-  background: var(--magenta);
-  box-shadow: 0 0 12px rgb(255 92 192 / 0.8);
+  border-color: #4dffc8;
+  background: #4dffc8;
+  box-shadow: 0 0 12px rgb(77 255 200 / 0.8);
 }
 
 /* ---------- The form ---------- */
