@@ -24,7 +24,7 @@ export interface ContactCopy {
 /** The three steps beside every form. The reply time is the one the thank-you message already promises. */
 export const contactSteps = [
   "You tell me what you need, here or on a call.",
-  "I reply myself, usually within a day or two.",
+  "I’ll get back to you, within a day or two.",
   "We talk it through and I send next steps and a quote.",
 ];
 

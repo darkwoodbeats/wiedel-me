@@ -102,13 +102,19 @@ section.contact {
 .person p {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   margin: 0;
 }
 
 .person strong {
+  font-size: 1.05rem;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--ink);
+}
+
+.person .role {
+  color: var(--cyan);
 }
 
 .person span {
@@ -325,11 +331,13 @@ section.contact {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
 }
 
+/* The label is exactly the size of its chip, so the radio laid over it covers the chip and no more. */
 .chip {
   position: relative;
+  display: inline-flex;
   cursor: pointer;
 }
 
@@ -391,7 +399,7 @@ section.contact {
   border-color: var(--cyan);
 }
 
-.field input,
+.field input:not([type="radio"]),
 .field select,
 .field textarea {
   width: 100%;
@@ -431,13 +439,13 @@ section.contact {
   background: var(--bg);
 }
 
-.field input:hover,
+.field input:not([type="radio"]):hover,
 .field select:hover,
 .field textarea:hover {
   border-color: rgb(228 218 255 / 0.28);
 }
 
-.field input:focus,
+.field input:not([type="radio"]):focus,
 .field select:focus,
 .field textarea:focus {
   outline: none;

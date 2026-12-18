@@ -65,7 +65,8 @@ export function Contact({ copy, num }: { copy: ContactCopy; num?: string }) {
                 {/* eslint-disable-next-line @next/next/no-img-element -- a 7 KB file served as is (static export). */}
                 <img src="/img/CalebWiedel_192.webp" alt="" width={56} height={56} loading="lazy" className={styles.avatar} />
                 <p>
-                  <strong>You’ll be talking to me, Caleb.</strong>
+                  <strong>Caleb Wiedel</strong>
+                  <span className={styles.role}>Web engineer, Owner</span>
                   <span>{copy.footnote}</span>
                 </p>
               </div>
