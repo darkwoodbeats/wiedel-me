@@ -30,14 +30,17 @@ wording (near-duplicate city pages read as doorway pages to Google). The home pa
 with the same classes, so it looks unchanged. The home JSON-LD has `@id` `https://wiedel.me/#business`, which the local
 pages' Service schema points to. Footer links and the sitemap list both pages.
 
+## Contact calls to action and form (live 2026-12-18)
+
+The home page runs a CONTACT call to action after Audiences, Work and About (`components/site/CallOut.tsx`,
+copy and look in `lib/callouts.ts`: `panel`, `horizon` or `portrait`, so the three bands differ). The contact form
+(`components/site/ContactForm.tsx`) has multi-select service checkboxes, sent to Formspree as one comma-separated
+`service` field, and a three-light meter that turns `#39ff6a` once name, email and message are filled. Inner-page
+openers draw `HorizonArt` (the orb on the city pages, the outrun sun on /music/; `PhoneArt` above the heading on
+phones), and the home hero shows the same drawn orb (`StaticFallback`) while three.js loads.
+
 ## Planned work
 
-- **"CONTACT" calls to action between every section on the home page.** The home page
-  (`app/page.tsx`) runs OutrunHero, ClientLogos, Audiences, Work, About, Services (with Process), then
-  Contact; each gap between them gets a CONTACT call to action.
-- **Make the contact form at the bottom more inviting for user interaction.** The approach is still
-  to be found. The form is `components/site/ContactForm.tsx`, inside `components/site/Contact.tsx`;
-  its copy is in `lib/contact.ts`.
 - **Case studies for the top sites in the portfolio.** Which sites count as "top" is still to be
   chosen. The portfolio is the Work section (`components/site/Work.tsx`), fed by `lib/projects.ts`;
   each card now links straight out to the live site. `Project` already has an unused `description`
