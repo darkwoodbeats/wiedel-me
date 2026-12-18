@@ -14,7 +14,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "DJ, Lessons & Music Production in Lincoln and Omaha",
   description:
-    "Wedding and event DJ, DJ lessons, and music production — recording, mixing, and mastering — in Lincoln and Omaha, Nebraska.",
+    "Wedding and event DJ, DJ lessons, and music production (recording, mixing, and mastering) in Lincoln and Omaha, Nebraska.",
   alternates: { canonical: "/music/" },
 };
 
@@ -25,7 +25,7 @@ export default function Music() {
       <StickyHeader always>
         <SiteHeader />
       </StickyHeader>
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className={styles.intro} aria-labelledby="music-title">
           <Reveal className={s.container}>
             <p className={s.eyebrow}>{musicIntro.eyebrow}</p>

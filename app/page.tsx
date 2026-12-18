@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import OutrunHero from "@/components/hero/OutrunHero";
 import { About } from "@/components/site/About";
 import { Audiences } from "@/components/site/Audiences";
+import { CallOut } from "@/components/site/CallOut";
 import { ClientLogos } from "@/components/site/ClientLogos";
 import { Contact } from "@/components/site/Contact";
 import { Process, Services } from "@/components/site/Services";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { StickyHeader } from "@/components/site/StickyHeader";
 import { Work } from "@/components/site/Work";
+import { afterAbout, afterAudiences, afterWork } from "@/lib/callouts";
 import { homeContact } from "@/lib/contact";
 import { homeServices } from "@/lib/services";
 import { businessId } from "@/lib/local";
@@ -56,7 +58,9 @@ const jsonLd = {
 
 /**
  * The home page, one continuous sequence: the 3D hero as the opening shot, the client logos and
- * who the work is for, then the work, the person, the services and the call to action.
+ * who the work is for, then the work, the person, the services and the call to action. A contact
+ * call to action (CallOut) follows each of the middle sections; the hero already opens on the two
+ * contact buttons, and Services leads straight into the contact section itself.
  */
 export default function Home() {
   return (
@@ -68,12 +72,15 @@ export default function Home() {
       <StickyHeader>
         <SiteHeader />
       </StickyHeader>
-      <main>
+      <main id="main" tabIndex={-1}>
         <OutrunHero />
         <ClientLogos />
         <Audiences />
+        <CallOut copy={afterAudiences} index={1} />
         <Work />
+        <CallOut copy={afterWork} index={2} />
         <About />
+        <CallOut copy={afterAbout} index={3} />
         <Services num="03" copy={homeServices} split>
           <Process />
         </Services>

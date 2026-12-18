@@ -17,7 +17,7 @@ section.contact {
 
 /* Booking beside the form on wide screens, one third to the form's two; stacked, booking first, on narrow ones. */
 .panel {
-  --panel-columns: minmax(0, 1fr) minmax(0, 2fr);
+  --panel-columns: minmax(0, 1fr) minmax(0, 1.45fr);
 }
 
 .body {
@@ -29,9 +29,111 @@ section.contact {
   text-wrap: pretty;
 }
 
-/* The booking path, where the care plan's price and button sat. */
+/* The panel's columns start at the top: the form card is taller than the intro beside it. */
+.panel {
+  align-items: start;
+}
+
+/* The chrome heading, a size down from the section heads: it shares the panel with the form. */
+.heading {
+  font-size: clamp(2.2rem, 3.6vw, 3.6rem);
+}
+
+/* What happens after someone writes: three numbered lines on a hairline rail. */
+.steps {
+  display: grid;
+  gap: 14px;
+  margin: clamp(26px, 4vh, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: baseline;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* The rail joining the numbers, lit cyan at the top and fading toward the last step. */
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.5em;
+  bottom: -12px;
+  left: 0.55rem;
+  width: 1px;
+  background: linear-gradient(180deg, rgb(98 242 255 / 0.45), var(--hairline));
+}
+
+.stepNum {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  text-shadow: 0 0 8px rgb(98 242 255 / 0.5);
+}
+
+/* The person who answers: a small square portrait and one line. */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(28px, 4vh, 36px);
+  padding-top: clamp(22px, 3vh, 28px);
+  border-top: 1px solid var(--hairline);
+}
+
+.avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgb(98 242 255 / 0.5);
+  box-shadow:
+    0 0 0 3px rgb(3 1 8 / 0.8),
+    0 0 18px rgb(98 242 255 / 0.25);
+  object-fit: cover;
+}
+
+.person p {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.person strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.person span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* The booking path. */
 .book {
-  margin-top: clamp(32px, 5vh, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: clamp(24px, 4vh, 32px);
+}
+
+.or {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
 }
 
 .bookButton {
@@ -49,11 +151,112 @@ section.contact {
   color: var(--faint);
 }
 
-/* The form in its own card, like the care plan's list items. */
+/*
+ * The form in its own card, with registration marks on two corners like the primary button's, a
+ * cyan edge lit along its top, and a glow that comes up while anything inside has focus.
+ */
 .inquiry {
+  position: relative;
   padding: clamp(22px, 3vw, 32px);
-  border: 1px solid var(--hairline);
-  background: rgb(3 1 8 / 0.55);
+  border: 1px solid rgb(228 218 255 / 0.2);
+  background:
+    linear-gradient(180deg, rgb(98 242 255 / 0.05), transparent 120px),
+    rgb(3 1 8 / 0.62);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.inquiry::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  box-shadow: 0 0 12px rgb(98 242 255 / 0.7);
+  opacity: 0.7;
+  transition: opacity 0.4s ease;
+}
+
+.inquiry::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background:
+    linear-gradient(var(--cyan), var(--cyan)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--magenta), var(--magenta)) bottom right / 1px 14px no-repeat;
+  pointer-events: none;
+  transition: inset 0.4s ease;
+}
+
+.inquiry:focus-within {
+  border-color: rgb(98 242 255 / 0.35);
+  box-shadow: 0 0 60px -20px rgb(98 242 255 / 0.3);
+}
+
+.inquiry:focus-within::before {
+  opacity: 1;
+}
+
+.inquiry:focus-within::after {
+  inset: -9px;
+}
+
+/* The card's header: its tag on the left, the three-light meter on the right. */
+.formHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.formTag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.formTag b {
+  font-weight: 400;
+  opacity: 0.55;
+}
+
+.meter {
+  display: flex;
+  gap: 5px;
+}
+
+.meter i {
+  display: block;
+  width: 22px;
+  height: 6px;
+  border: 1px solid rgb(98 242 255 / 0.35);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.meter i[data-on] {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgb(98 242 255 / 0.7);
+}
+
+/* All three lit: the meter turns to the horizon's pink, the color of the send button's edge. */
+.meter[data-ready] i {
+  border-color: var(--magenta);
+  background: var(--magenta);
+  box-shadow: 0 0 12px rgb(255 92 192 / 0.8);
 }
 
 /* ---------- The form ---------- */
@@ -89,7 +292,8 @@ section.contact {
   gap: 8px;
 }
 
-.field label {
+.field > label,
+.chipSet legend {
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.2em;
@@ -99,8 +303,79 @@ section.contact {
 }
 
 /* The label lights up with its field's focus border. */
-.field:focus-within label {
+.field:focus-within > label,
+.chipSet:focus-within legend {
   color: var(--cyan);
+}
+
+/* ---------- Service chips: radios set as square HUD chips ---------- */
+
+.chipSet {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chipSet legend {
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The radio stays in the page for the keyboard and screen readers; the label's box is what shows. */
+.chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--hairline);
+  background: rgb(3 1 8 / 0.7);
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--muted);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.chip:hover span {
+  border-color: rgb(98 242 255 / 0.45);
+  color: var(--ink);
+}
+
+.chip input:checked + span {
+  border-color: var(--cyan);
+  background: linear-gradient(90deg, rgb(56 232 255 / 0.16), rgb(255 60 176 / 0.12));
+  color: var(--ink);
+  box-shadow:
+    0 0 16px rgb(98 242 255 / 0.2),
+    inset 0 0 0 1px rgb(98 242 255 / 0.35);
+}
+
+.chip input:focus-visible + span {
+  outline: 1px solid var(--cyan);
+  outline-offset: 3px;
 }
 
 .field input,
@@ -177,6 +452,21 @@ section.contact {
   cursor: pointer;
 }
 
+/* Once the meter is full, the send button wakes up: brighter wash, brackets already spread. */
+.submit[data-ready]:not(:disabled) {
+  border-color: rgb(255 255 255 / 0.4);
+  background-image: linear-gradient(90deg, rgb(56 232 255 / 0.24), rgb(255 60 176 / 0.28));
+  box-shadow: 0 0 40px rgb(255 60 176 / 0.22);
+}
+
+.submit[data-ready]:not(:disabled)::before {
+  transform: translate(-3px, -3px);
+}
+
+.submit[data-ready]:not(:disabled)::after {
+  transform: translate(3px, 3px);
+}
+
 .submit:disabled {
   cursor: not-allowed;
   opacity: 0.45;
@@ -231,4 +521,14 @@ section.contact {
   margin: 0 0 28px;
   line-height: 1.6;
   color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inquiry,
+  .inquiry::before,
+  .inquiry::after,
+  .meter i,
+  .chip span {
+    transition: none;
+  }
 }

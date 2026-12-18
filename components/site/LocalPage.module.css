@@ -138,6 +138,8 @@
 }
 
 .sibling a {
+  display: inline-block;
+  padding-block: 6px;
   color: var(--cyan);
   text-decoration: none;
 }

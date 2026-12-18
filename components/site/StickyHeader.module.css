@@ -28,7 +28,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(3 1 8 / 0.8);
+  background: rgb(3 1 8 / 0.9);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }

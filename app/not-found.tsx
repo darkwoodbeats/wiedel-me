@@ -22,7 +22,7 @@ export default function NotFound() {
       <StickyHeader>
         <SiteHeader />
       </StickyHeader>
-      <main>
+      <main id="main" tabIndex={-1}>
         <HeroFrame titleId="not-found-title">
           <p className={hero.eyebrow}>
             Page not found {"//"} Signal lost

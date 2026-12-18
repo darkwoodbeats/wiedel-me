@@ -43,6 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* Google Tag Manager (GA4 lives inside the container); loads after the page hydrates. */}
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         {children}
         <Footer />
       </body>

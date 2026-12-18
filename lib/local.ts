@@ -149,6 +149,7 @@ export const lincoln: LocalPageCopy = {
   contact: {
     label: "Let’s talk",
     heading: "Let’s build your website.",
+    chrome: { title: ["Let’s", "build"], script: "yours." },
     body: "Tell me about your business, what the site needs to do, and your timeline. I’ll get back to you with next steps and a quote.",
     footnote: "Lincoln, Nebraska · In person or remote",
     serviceOptions: webServiceOptions,
@@ -229,6 +230,7 @@ export const omaha: LocalPageCopy = {
   contact: {
     label: "Let’s talk",
     heading: "Let’s build your website.",
+    chrome: { title: ["Let’s", "build"], script: "yours." },
     body: "Tell me about your business or agency, what the site needs to do, and your timeline. I’ll get back to you with next steps and a quote.",
     footnote: "Omaha · Lincoln · Remote",
     serviceOptions: webServiceOptions,

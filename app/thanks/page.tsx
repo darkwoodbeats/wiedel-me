@@ -23,7 +23,7 @@ export default function Thanks() {
       <StickyHeader always>
         <SiteHeader />
       </StickyHeader>
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className={local.intro} aria-labelledby="thanks-title">
           <div className={s.container}>
             <p className={s.eyebrow}>Message received</p>

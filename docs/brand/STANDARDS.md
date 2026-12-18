@@ -39,7 +39,7 @@ The night palette from the site (`app/globals.css`). Dark is the brand; print is
 | night / dusk | `#07030f` / `#0d0419` | Panel gradient |
 | `--ink` | `#f3eeff` | Text |
 | `--muted` | `rgba(228, 218, 255, 0.7)` | Secondary text |
-| `--faint` | `rgba(228, 218, 255, 0.42)` | Labels, metadata |
+| `--faint` | `rgba(228, 218, 255, 0.56)` | Labels, metadata. 0.56 is the lowest that still reads at 4.5:1 on the void; don't go fainter for text |
 | `--hairline` | `rgba(228, 218, 255, 0.14)` | Borders and rules |
 | `--cyan` / cyan deep | `#62f2ff` / `#38e8ff` | Eyebrows, focus, the brush script, "good" |
 | `--magenta` | `#ff5cc0` | Extrusion edge, button bracket, "costs more" |

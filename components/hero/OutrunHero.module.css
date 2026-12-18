@@ -660,8 +660,13 @@
   color: var(--muted);
 }
 
+/* The secondary action floods with a faint cyan wash and lifts its edge, so it answers the pointer too. */
 .secondary:hover {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgb(98 242 255 / 0.55);
+  background-image: linear-gradient(90deg, rgb(98 242 255 / 0.1), rgb(98 242 255 / 0.04));
+  box-shadow:
+    0 0 24px rgb(98 242 255 / 0.12),
+    inset 0 -1px 0 rgb(98 242 255 / 0.6);
   color: var(--ink);
 }
 

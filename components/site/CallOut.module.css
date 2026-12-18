@@ -1,0 +1,123 @@
+/*
+ * The contact calls to action between the home page's sections (CallOut.tsx): a framed panel
+ * (panel.module.css) with the horizon along its foot, the line and its actions side by side on
+ * wide screens, stacked on narrow ones.
+ */
+.callout {
+  position: relative;
+  padding-block: clamp(8px, 2vh, 24px) clamp(72px, 10vh, 120px);
+}
+
+.panel {
+  --panel-columns: minmax(0, 1.5fr) auto;
+  --panel-gap: clamp(24px, 4vh, 36px);
+  --panel-padding: clamp(28px, 4.4vw, 56px);
+  isolation: isolate;
+  transition:
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+/* The whole panel warms when the pointer is on it, so the buttons read as the point of it. */
+.panel:hover {
+  border-color: rgb(255 92 192 / 0.32);
+  box-shadow: 0 18px 60px -30px rgb(255 42 140 / 0.45);
+}
+
+/*
+ * "CONTACT" in the hero's hollow neon letters, far bigger than the panel, running off its right
+ * edge behind the copy. The panel clips it.
+ */
+.ghost {
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.2em;
+  z-index: -1;
+  font-family: var(--hero-font-display), "Arial Black", sans-serif;
+  font-size: clamp(6rem, 17vw, 15rem);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.008em) rgb(255 194 234 / 0.16);
+  filter: drop-shadow(0 0 0.04em rgb(255 42 140 / 0.25));
+  pointer-events: none;
+  user-select: none;
+  transition:
+    -webkit-text-stroke-color 0.6s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.panel:hover .ghost {
+  -webkit-text-stroke-color: rgb(255 194 234 / 0.3);
+  transform: translateX(-0.12em);
+}
+
+@supports not (-webkit-text-stroke: 1px) {
+  .ghost {
+    color: rgb(243 238 255 / 0.04);
+  }
+}
+
+.copy > p:first-child {
+  margin-bottom: 16px;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--hero-font-display), "Arial Black", sans-serif;
+  font-size: clamp(1.7rem, 4.2vw, 3.2rem);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.body {
+  max-width: 48ch;
+  margin: 14px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-width: min(100%, 17rem);
+}
+
+.lead {
+  min-height: 56px;
+  padding-inline: 26px;
+  font-size: 13px;
+}
+
+@media (max-width: 959px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .actions > * {
+    flex: 1 1 14rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost,
+  .panel {
+    transition: none;
+  }
+
+  .panel:hover .ghost {
+    transform: none;
+  }
+}

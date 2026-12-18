@@ -28,7 +28,7 @@ export const musicServices: ServicesCopy = {
     {
       num: "03 / MUSIC",
       title: "Music Production",
-      body: "Available to record, mix, and master — from tracking a single part to finishing a full release. Clean, balanced results that hold up on headphones, car speakers, and a club system alike.",
+      body: "Available to record, mix, and master, from tracking a single part to finishing a full release. Clean, balanced results that hold up on headphones, car speakers, and a club system alike.",
       chips: ["Recording", "Mixing", "Mastering", "Production"],
     },
   ],

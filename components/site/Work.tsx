@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { projects, screenshotSrc, SCREENSHOT, type Project } from "@/lib/projects";
+import { projects, screenshotSrc, screenshotSrcSet, SCREENSHOT, type Project } from "@/lib/projects";
 import { Reveal } from "./Reveal";
 import { SectionHead } from "./SectionHead";
 import s from "./section.module.css";
@@ -41,12 +40,20 @@ function ProjectCard({ project, number }: { project: Project; number: string }) 
   return (
     <a className={styles.card} href={project.url} target="_blank" rel="noopener noreferrer">
       <div className={styles.frame}>
-        <Image
+        {/*
+         * A plain img: the static export has no image optimizer, so next/image would send every
+         * device the full 2560px JPEG. The srcset offers the 800 and 1600px WebP copies instead.
+         */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src={screenshotSrc(project)}
+          srcSet={screenshotSrcSet(project)}
+          sizes="(min-width: 1320px) 600px, (min-width: 800px) 46vw, 100vw"
           alt={`${project.title} homepage`}
           width={SCREENSHOT.width}
           height={SCREENSHOT.height}
-          sizes="(min-width: 1320px) 600px, (min-width: 800px) 46vw, 100vw"
+          loading="lazy"
+          decoding="async"
           className={styles.shot}
         />
       </div>

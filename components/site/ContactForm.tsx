@@ -7,18 +7,49 @@ import styles from "./Contact.module.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+/** The three fields a message needs, in the order the meter lights them. */
+const REQUIRED = ["name", "email", "message"] as const;
+type Required = (typeof REQUIRED)[number];
+
+const DEFAULT_PROMPT = "What do you need, when do you need it, and anything else I should know?";
+
 /**
  * The inquiry form, posting to Formspree (ported from wiedel.me). It submits with fetch so the
  * visitor stays on the site; without JS it still posts normally through `action`. Until a real
  * Formspree ID is configured the form is disabled rather than pretending to work, because the
  * placeholder endpoint 404s and the lead would be lost silently.
+ *
+ * The services are chips, one tap each instead of a dropdown, and picking one swaps the message
+ * box's prompt for the question that service needs answered. A three-light meter in the card's
+ * header fills as the name, email and message are filled in, and the send button lights up with it.
  */
-export function ContactForm({ serviceOptions, subject }: { serviceOptions: string[]; subject: string }) {
+export function ContactForm({
+  serviceOptions,
+  subject,
+  prompts = {},
+}: {
+  serviceOptions: string[];
+  subject: string;
+  prompts?: Record<string, string>;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [name, setName] = useState("");
+  const [service, setService] = useState("");
+  const [filled, setFilled] = useState<Record<Required, boolean>>({ name: false, email: false, message: false });
   const id = useId();
   const field = (key: string) => `${id}-${key}`;
+
+  const doneCount = REQUIRED.filter((key) => filled[key]).length;
+  const ready = doneCount === REQUIRED.length;
+
+  // Each required field counts once it holds something the browser would accept.
+  function trackField(event: FormEvent<HTMLFormElement>) {
+    const target = event.target as HTMLInputElement | HTMLTextAreaElement;
+    if (!(REQUIRED as readonly string[]).includes(target.name)) return;
+    const ok = target.value.trim() !== "" && target.validity.valid;
+    setFilled((prev) => (prev[target.name as Required] === ok ? prev : { ...prev, [target.name]: ok }));
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,8 +93,8 @@ export function ContactForm({ serviceOptions, subject }: { serviceOptions: strin
         </svg>
         <h3 className={styles.successTitle}>{name ? `Thanks, ${name}.` : "Thanks for reaching out."}</h3>
         <p className={styles.successBody}>
-          Your message is in. I read everything myself and usually reply within a day or two — check
-          your inbox, and your spam folder just in case.
+          Your message is in. I read everything myself and usually reply within a day or two. Check your
+          inbox, and your spam folder just in case.
         </p>
         <button
           type="button"
@@ -71,6 +102,8 @@ export function ContactForm({ serviceOptions, subject }: { serviceOptions: strin
           onClick={() => {
             setStatus("idle");
             setName("");
+            setService("");
+            setFilled({ name: false, email: false, message: false });
           }}
         >
           Send another message
@@ -81,51 +114,81 @@ export function ContactForm({ serviceOptions, subject }: { serviceOptions: strin
 
   const submitting = status === "submitting";
   const errorId = field("error");
+  const prompt = (service && prompts[service]) || DEFAULT_PROMPT;
 
   return (
     <form
       action={formspreeEndpoint}
       method="POST"
       onSubmit={handleSubmit}
+      onInput={trackField}
       className={styles.form}
       aria-label="Send an inquiry"
       aria-describedby={status === "error" ? errorId : undefined}
     >
+      {/* The card's header: what this is, and how close it is to ready. The fields say the same to assistive tech. */}
+      <div className={styles.formHead} aria-hidden="true">
+        <span className={styles.formTag}>
+          Inquiry <b>{"//"}</b> {ready ? "Ready to send" : "New message"}
+        </span>
+        <span className={styles.meter} data-ready={ready || undefined}>
+          {REQUIRED.map((key, i) => (
+            <i key={key} data-on={i < doneCount || undefined} />
+          ))}
+        </span>
+      </div>
+
       <fieldset disabled={submitting} className={styles.fields}>
         <div className={styles.field}>
           <label htmlFor={field("name")}>Name</label>
-          <input id={field("name")} name="name" autoComplete="name" required />
+          <input id={field("name")} name="name" autoComplete="name" required placeholder="Your name" />
         </div>
         <div className={styles.field}>
           <label htmlFor={field("email")}>Email</label>
-          <input id={field("email")} type="email" name="email" autoComplete="email" required />
+          <input
+            id={field("email")}
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+            placeholder="you@company.com"
+          />
         </div>
-        <div className={`${styles.field} ${styles.wide}`}>
-          <label htmlFor={field("service")}>What can I help with?</label>
-          <select id={field("service")} name="service" defaultValue="">
-            <option value="">Choose one</option>
+
+        <fieldset className={`${styles.field} ${styles.wide} ${styles.chipSet}`}>
+          <legend>What can I help with?</legend>
+          <div className={styles.chips}>
             {serviceOptions.map((option) => (
-              <option key={option}>{option}</option>
+              <label key={option} className={styles.chip}>
+                <input
+                  type="radio"
+                  name="service"
+                  value={option}
+                  checked={service === option}
+                  onChange={() => setService(option)}
+                />
+                <span>{option}</span>
+              </label>
             ))}
-          </select>
-        </div>
+          </div>
+        </fieldset>
+
         <div className={`${styles.field} ${styles.wide}`}>
           <label htmlFor={field("message")}>Tell me a little about it</label>
-          <textarea
-            id={field("message")}
-            name="message"
-            required
-            rows={5}
-            placeholder="What do you need, when do you need it, and anything else I should know?"
-          />
+          <textarea id={field("message")} name="message" required rows={5} placeholder={prompt} />
         </div>
 
         {/* Spam honeypot: hidden from people, tempting to bots. */}
         <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />
         <input type="hidden" name="_subject" value={subject} />
 
-        <button type="submit" disabled={!isFormspreeConfigured || submitting} className={`${hero.primary} ${styles.submit}`}>
-          {submitting ? "Sending…" : "Send inquiry →"}
+        <button
+          type="submit"
+          disabled={!isFormspreeConfigured || submitting}
+          data-ready={ready || undefined}
+          className={`${hero.primary} ${styles.submit}`}
+        >
+          {submitting ? "Sending…" : "Send it my way →"}
         </button>
       </fieldset>
 

@@ -28,7 +28,7 @@ export function LocalPage({ copy }: { copy: LocalPageCopy }) {
       <StickyHeader always>
         <SiteHeader />
       </StickyHeader>
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className={styles.intro} aria-labelledby="local-title">
           <Reveal className={s.container}>
             <p className={s.eyebrow}>{copy.intro.eyebrow}</p>

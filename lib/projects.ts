@@ -57,6 +57,10 @@ export const SCREENSHOT = { width: 2560, height: 1600 } as const;
 
 export const screenshotSrc = (project: Project) => `/screenshots/${project.slug}.jpg`;
 
+/** The smaller WebP copies (scripts/make-screenshot-variants.mts), as a srcset. */
+export const screenshotSrcSet = (project: Project) =>
+  [800, 1600].map((width) => `/screenshots/${project.slug}-${width}.webp ${width}w`).join(", ");
+
 /**
  * Sites I've worked on, migrated from wiedel.me. `slug` must match the screenshot filename.
  * The number on each card comes from this order.

@@ -18,7 +18,7 @@
   --max-width: 1880px;
   --ink: #f3eeff;
   --muted: rgba(228, 218, 255, 0.7);
-  --faint: rgba(228, 218, 255, 0.42);
+  --faint: rgba(228, 218, 255, 0.56);
   --hairline: rgba(228, 218, 255, 0.14);
   --cyan: #62f2ff;
   --magenta: #ff5cc0;
@@ -62,6 +62,10 @@ html {
   scroll-padding-top: 88px;
 }
 
+main:focus {
+  outline: none;
+}
+
 body {
   margin: 0;
   min-height: 100%;
@@ -85,6 +89,37 @@ body {
 [data-reveal="hidden"] {
   opacity: 0;
   transform: translateY(18px);
+}
+
+/* Keyboard focus can land on content that hasn't scrolled into view yet: show it at once. */
+[data-reveal="hidden"]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* "Skip to content": the first stop for the keyboard, out of sight until it has focus. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  border: 1px solid var(--cyan);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 18px rgb(98 242 255 / 0.4);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
