@@ -121,3 +121,97 @@
     transform: none;
   }
 }
+
+/* ---------- Eyebrow: one line on phones ---------- */
+
+@media (max-width: 479px) {
+  .copy .tagline {
+    gap: 10px;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+  }
+
+  .copy .tagline::before {
+    width: 18px;
+  }
+}
+
+/* ---------- horizon: full width, centered, on the grid floor ---------- */
+
+.horizon {
+  --floor-height: clamp(90px, 14vh, 150px);
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(72px, 10vh, 120px) calc(var(--floor-height) + clamp(28px, 4vh, 44px));
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.center .tagline {
+  justify-content: center;
+}
+
+.center .heading {
+  font-size: clamp(2.4rem, 6.4vw, 5.4rem);
+}
+
+.center .body {
+  margin-inline: auto;
+}
+
+.center .actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: clamp(26px, 4vh, 36px);
+}
+
+/* ---------- portrait: one slim line between hairlines, with the photo ---------- */
+
+.portrait {
+  padding-block: 0 clamp(72px, 10vh, 120px);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  padding-block: clamp(28px, 4vh, 40px);
+  border-block: 1px solid var(--hairline);
+  background: linear-gradient(90deg, rgb(98 242 255 / 0.04), transparent 40%, rgb(255 60 176 / 0.05));
+}
+
+.avatar {
+  width: clamp(72px, 8vw, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid rgb(98 242 255 / 0.5);
+  box-shadow:
+    0 0 0 4px rgb(3 1 8 / 0.8),
+    0 0 26px rgb(98 242 255 / 0.25);
+  object-fit: cover;
+}
+
+.portrait .heading {
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+}
+
+.portrait .body {
+  margin-top: 8px;
+}
+
+@media (max-width: 959px) {
+  .line {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .line .actions {
+    grid-column: 1 / -1;
+  }
+}

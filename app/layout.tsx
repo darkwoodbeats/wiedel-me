@@ -37,9 +37,11 @@ export const viewport: Viewport = {
   themeColor: "#030108",
 };
 
+// data-scroll-behavior: Next turns off the smooth scrolling (globals.css) while it changes pages, so a
+// new page opens at its top instead of visibly scrolling there from the old page's position.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={heroFontVariables}>
+    <html lang="en" className={heroFontVariables} data-scroll-behavior="smooth">
       {/* Google Tag Manager (GA4 lives inside the container); loads after the page hydrates. */}
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body>

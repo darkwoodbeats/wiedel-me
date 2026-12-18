@@ -11,14 +11,17 @@ const COLUMNS = 9;
  * The hero's world for the pages that open on plain type (music, the city pages): the horizon's
  * glow and grid floor across the bottom of the opening, and an object standing on it in the space
  * beside the heading. The city pages get the home page's orb; the music page gets an outrun sun
- * with an equalizer rising in front of it. All static SVG, no WebGL, so it costs next to nothing.
+ * with an equalizer rising in front of it; a call to action (CallOut) stands on the floor alone.
+ * All static SVG, no WebGL, so it costs next to nothing.
  */
-export function HorizonArt({ art }: { art: "orb" | "wave" }) {
+export function HorizonArt({ art }: { art?: "orb" | "wave" }) {
   return (
     <div className={styles.world} aria-hidden="true">
-      <div className={styles.object} data-art={art}>
-        {art === "orb" ? <OrbArt /> : <WaveArt />}
-      </div>
+      {art && (
+        <div className={styles.object} data-art={art}>
+          {art === "orb" ? <OrbArt /> : <WaveArt />}
+        </div>
+      )}
       <svg className={styles.floor} viewBox="0 0 1000 200" preserveAspectRatio="none">
         <g stroke="#ff2a8c" strokeWidth={1} vectorEffect="non-scaling-stroke">
           {ROWS.map((z) => (

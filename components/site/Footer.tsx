@@ -16,7 +16,7 @@ export function Footer() {
           <Wordmark />
           <p className={styles.note}>
             <span>Web · Design · Sound · Tech</span>
-            <span>© {new Date().getFullYear()} Caleb Wiedel | Lincoln & Omaha, NE</span>
+            <span>© {new Date().getFullYear()} Caleb Wiedel | Lincoln &{"\u00a0"}Omaha,{"\u00a0"}NE</span>
           </p>
         </div>
         <nav aria-label="Footer" className={styles.links}>

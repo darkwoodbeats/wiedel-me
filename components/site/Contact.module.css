@@ -500,12 +500,10 @@ section.contact {
   box-shadow: 0 0 40px rgb(255 60 176 / 0.22);
 }
 
-.submit[data-ready]:not(:disabled)::before {
-  transform: translate(-3px, -3px);
-}
-
+.submit[data-ready]:not(:disabled)::before,
 .submit[data-ready]:not(:disabled)::after {
-  transform: translate(3px, 3px);
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
 }
 
 .submit:disabled {

@@ -159,6 +159,9 @@
 .logoLink {
   display: inline-flex;
   align-items: baseline;
+  /* A 40px tall tap target around a 20px wordmark; the margins keep the header's height as it was. */
+  padding-block: 10px;
+  margin-block: -10px;
   font-size: 20px;
   line-height: 1;
   /* Undo the header's HUD tracking; the wordmark is set tight, like the headline. */
@@ -611,7 +614,10 @@
   width: 8px;
   height: 8px;
   border: 0 solid;
-  transition: transform 0.35s ease;
+  transition:
+    width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.35s ease;
 }
 
 .primary::before {
@@ -638,12 +644,23 @@
     inset 0 0 20px rgba(56, 232, 255, 0.06);
 }
 
-.primary:hover::before {
-  transform: translate(-3px, -3px);
+/* On hover the marks run out along the edges, cyan across the top and left, magenta along the bottom and right, until they frame the button. */
+.primary:hover::before,
+.primary:hover::after {
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
 }
 
-.primary:hover::after {
-  transform: translate(3px, 3px);
+.primary:hover {
+  color: #fff;
+  text-shadow: 0 0 12px rgb(98 242 255 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary::before,
+  .primary::after {
+    transition: none;
+  }
 }
 
 .arrow {
