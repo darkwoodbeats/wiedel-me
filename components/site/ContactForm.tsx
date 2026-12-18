@@ -12,6 +12,7 @@ const REQUIRED = ["name", "email", "message"] as const;
 type Required = (typeof REQUIRED)[number];
 
 const DEFAULT_PROMPT = "What do you need, when do you need it, and anything else I should know?";
+const SEVERAL_PROMPT = "Tell me a little about each one, and when you need them.";
 
 /**
  * The inquiry form, posting to Formspree (ported from wiedel.me). It submits with fetch so the
@@ -19,8 +20,9 @@ const DEFAULT_PROMPT = "What do you need, when do you need it, and anything else
  * Formspree ID is configured the form is disabled rather than pretending to work, because the
  * placeholder endpoint 404s and the lead would be lost silently.
  *
- * The services are chips, one tap each instead of a dropdown, and picking one swaps the message
- * box's prompt for the question that service needs answered. A three-light meter in the card's
+ * The services are chips, one tap each instead of a dropdown, and more than one can be picked.
+ * Picking one swaps the message box's prompt for the question that service needs answered; picking
+ * several asks about each. They post as one "service" field, the picks joined with commas. A three-light meter in the card's
  * header fills as the name, email and message are filled in, and the send button lights up with it.
  */
 export function ContactForm({
@@ -35,7 +37,7 @@ export function ContactForm({
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [name, setName] = useState("");
-  const [service, setService] = useState("");
+  const [services, setServices] = useState<string[]>([]);
   const [filled, setFilled] = useState<Record<Required, boolean>>({ name: false, email: false, message: false });
   const id = useId();
   const field = (key: string) => `${id}-${key}`;
@@ -55,6 +57,10 @@ export function ContactForm({
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    // One "service" line in the email ("Web design / development, IT help"), not a field per pick.
+    const picked = data.getAll("service").map(String);
+    data.delete("service");
+    if (picked.length) data.set("service", picked.join(", "));
     setName(String(data.get("name") ?? "").trim());
     setStatus("submitting");
     setErrorMessage("");
@@ -102,7 +108,7 @@ export function ContactForm({
           onClick={() => {
             setStatus("idle");
             setName("");
-            setService("");
+            setServices([]);
             setFilled({ name: false, email: false, message: false });
           }}
         >
@@ -114,7 +120,8 @@ export function ContactForm({
 
   const submitting = status === "submitting";
   const errorId = field("error");
-  const prompt = (service && prompts[service]) || DEFAULT_PROMPT;
+  const prompt =
+    services.length > 1 ? SEVERAL_PROMPT : (services[0] && prompts[services[0]]) || DEFAULT_PROMPT;
 
   return (
     <form
@@ -156,16 +163,22 @@ export function ContactForm({
         </div>
 
         <fieldset className={`${styles.field} ${styles.wide} ${styles.chipSet}`}>
-          <legend>What can I help with?</legend>
+          <legend>
+            What can I help with? <span className={styles.hint}>Pick any that fit</span>
+          </legend>
           <div className={styles.chips}>
             {serviceOptions.map((option) => (
               <label key={option} className={styles.chip}>
                 <input
-                  type="radio"
+                  type="checkbox"
                   name="service"
                   value={option}
-                  checked={service === option}
-                  onChange={() => setService(option)}
+                  checked={services.includes(option)}
+                  onChange={(event) =>
+                    setServices((prev) =>
+                      event.target.checked ? [...prev, option] : prev.filter((picked) => picked !== option),
+                    )
+                  }
                 />
                 <span>{option}</span>
               </label>

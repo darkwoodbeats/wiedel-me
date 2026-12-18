@@ -314,7 +314,7 @@ section.contact {
   color: var(--cyan);
 }
 
-/* ---------- Service chips: radios set as square HUD chips ---------- */
+/* ---------- Service chips: checkboxes set as square HUD chips ---------- */
 
 .chipSet {
   min-width: 0;
@@ -328,13 +328,30 @@ section.contact {
   padding: 0;
 }
 
+.hint {
+  margin-left: 8px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+}
+
+/* A tick before a picked service, drawn in cyan, so several picks read as a set, not a single choice. */
+.chip input:checked + span::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-right: 9px;
+  border: solid var(--cyan);
+  border-width: 0 0 1.5px 1.5px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-/* The label is exactly the size of its chip, so the radio laid over it covers the chip and no more. */
+/* The label is exactly the size of its chip, so the checkbox laid over it covers the chip and no more. */
 .chip {
   position: relative;
   display: inline-flex;
@@ -342,8 +359,8 @@ section.contact {
 }
 
 /*
- * The radio stays in the page for the keyboard and screen readers, laid over the chip with its own
- * look switched off, so its focus ring is the chip's outline.
+ * The checkbox stays in the page for the keyboard and screen readers, laid over the chip with its
+ * own look switched off, so its focus ring is the chip's outline.
  */
 .chip input {
   position: absolute;
@@ -399,7 +416,7 @@ section.contact {
   border-color: var(--cyan);
 }
 
-.field input:not([type="radio"]),
+.field input:not([type="checkbox"]),
 .field select,
 .field textarea {
   width: 100%;
@@ -439,13 +456,13 @@ section.contact {
   background: var(--bg);
 }
 
-.field input:not([type="radio"]):hover,
+.field input:not([type="checkbox"]):hover,
 .field select:hover,
 .field textarea:hover {
   border-color: rgb(228 218 255 / 0.28);
 }
 
-.field input:not([type="radio"]):focus,
+.field input:not([type="checkbox"]):focus,
 .field select:focus,
 .field textarea:focus {
   outline: none;
