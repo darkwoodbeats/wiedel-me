@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { HeroFrame } from "@/components/hero/OutrunHero";
 import hero from "@/components/hero/OutrunHero.module.css";
 import { BookCallLink } from "@/components/site/BookCallLink";
 import { Contact } from "@/components/site/Contact";
-import { HorizonArt, PhoneArt } from "@/components/site/HorizonArt";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/SectionHead";
 import { CarePlan, Process, Services } from "@/components/site/Services";
@@ -14,7 +14,8 @@ import { localJsonLd, type LocalPageCopy } from "@/lib/local";
 import styles from "./LocalPage.module.css";
 
 /**
- * A city landing page (Lincoln, Omaha): the /music/ page's opening, then why work with me, the web
+ * A city landing page (Lincoln, Omaha): the home hero's scene (the drawn orb, then the 3D one
+ * fading in over it, as on the 404) with the city's own heading, then why work with me, the web
  * services with the process and care plan, the recent work, a FAQ, and the contact form.
  * All copy comes from lib/local.ts.
  */
@@ -26,27 +27,23 @@ export function LocalPage({ copy }: { copy: LocalPageCopy }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <StickyHeader always>
+      <StickyHeader>
         <SiteHeader />
       </StickyHeader>
       <main id="main" tabIndex={-1}>
-        <section className={styles.intro} aria-labelledby="local-title">
-          <HorizonArt art="orb" />
-          <Reveal className={s.container}>
-            <PhoneArt art="orb" />
-            <p className={s.eyebrow}>{copy.intro.eyebrow}</p>
-            <h1 id="local-title" className={styles.heading}>
-              {copy.intro.heading.lead} <span className={styles.accent}>{copy.intro.heading.accent}</span>
-            </h1>
-            <p className={s.lede}>{copy.intro.body}</p>
-            <div className={styles.actions}>
-              <a className={hero.primary} href="#contact">
-                {copy.intro.primaryCta}
-              </a>
-              <BookCallLink className={hero.secondary}>{copy.intro.secondaryCta}</BookCallLink>
-            </div>
-          </Reveal>
-        </section>
+        <HeroFrame titleId="local-title">
+          <p className={hero.eyebrow}>{copy.intro.eyebrow}</p>
+          <h1 id="local-title" className={styles.heading}>
+            {copy.intro.heading.lead} <span className={styles.accent}>{copy.intro.heading.accent}</span>
+          </h1>
+          <p className={hero.subtitle}>{copy.intro.body}</p>
+          <div className={hero.actions}>
+            <a className={hero.primary} href="#contact">
+              {copy.intro.primaryCta}
+            </a>
+            <BookCallLink className={hero.secondary}>{copy.intro.secondaryCta}</BookCallLink>
+          </div>
+        </HeroFrame>
 
         <section className={`${s.section} ${s.ruled}`} aria-labelledby="why-title">
           <div className={s.container}>

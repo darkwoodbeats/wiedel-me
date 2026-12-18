@@ -35,12 +35,23 @@ pages' Service schema points to. Footer links and the sitemap list both pages.
 The home page runs a CONTACT call to action after Audiences, Work and About (`components/site/CallOut.tsx`,
 copy and look in `lib/callouts.ts`: `panel`, `horizon` or `portrait`, so the three bands differ). The contact form
 (`components/site/ContactForm.tsx`) has multi-select service checkboxes, sent to Formspree as one comma-separated
-`service` field, and a three-light meter that turns `#39ff6a` once name, email and message are filled. Inner-page
-openers draw `HorizonArt` (the orb on the city pages, the outrun sun on /music/; `PhoneArt` above the heading on
-phones), and the home hero shows the same drawn orb (`StaticFallback`) while three.js loads.
+`service` field, and a three-light meter that turns `#39ff6a` once name, email and message are filled. The home
+page, the 404 and the city pages open on the same hero scene (`HeroFrame`): the drawn orb (`StaticFallback`), then
+the 3D one fading in over it. /music/ draws `HorizonArt` (the outrun sun; `PhoneArt` above the heading on phones).
+
+## Page changes: the horizon wipe
+
+`app/template.tsx` wraps each page in React's `<ViewTransition default="none">`, which makes every page change a
+view transition of the whole screen. `globals.css` plays it as a neon horizon line rising up the screen (new page
+below, old above); `@view-transition { navigation: auto }` gives full page loads the same wipe. Two things keep it
+working: `<html style={{ viewTransitionName: "root" }}>` in `app/layout.tsx` (without it React hides the
+whole-screen snapshot), and links to the site's own pages going through `next/link` (a plain `<a>` reloads the page
+instead). Browsers skip it on arrival at the 404, because of its 404 status; leaving the 404 still wipes.
 
 ## Planned work
 
+- **A better centerpiece for the /music/ page.** The outrun sun with equalizer bars (`HorizonArt` `art="wave"`)
+  looks cheap next to the home hero's 3D sphere and cube. It needs something at that level, made for music.
 - **Case studies for the top sites in the portfolio.** Which sites count as "top" is still to be
   chosen. The portfolio is the Work section (`components/site/Work.tsx`), fed by `lib/projects.ts`;
   each card now links straight out to the live site. `Project` already has an unused `description`

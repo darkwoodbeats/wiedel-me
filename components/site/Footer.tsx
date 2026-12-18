@@ -1,3 +1,4 @@
+import Link from "next/link";
 import nav from "@/components/hero/MobileNav.module.css";
 import { FOOTER_LINKS } from "@/lib/site";
 import styles from "./Footer.module.css";
@@ -21,15 +22,19 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className={styles.links}>
           {FOOTER_LINKS.map((link) => {
-            const external = link.href.startsWith("http");
+            // Pages on the site go through Link, so they change in place with the horizon wipe;
+            // outside links (LinkedIn) open in a new tab.
+            if (!link.href.startsWith("http")) {
+              return (
+                <Link key={link.href} href={link.href}>
+                  {link.label}
+                </Link>
+              );
+            }
             return (
-              <a
-                key={link.href}
-                href={link.href}
-                {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-              >
+              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}
-                {external && <span className={s.srOnly}> (opens in a new tab)</span>}
+                <span className={s.srOnly}> (opens in a new tab)</span>
               </a>
             );
           })}

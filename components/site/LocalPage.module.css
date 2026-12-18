@@ -1,20 +1,10 @@
-/* The city pages (LocalPage). The opening matches app/music/page.module.css. */
-
-.intro {
-  --floor-height: clamp(110px, 18vh, 190px);
-  position: relative;
-  isolation: isolate;
-  padding: clamp(160px, 24vh, 240px) 0 calc(var(--floor-height) + clamp(56px, 8vh, 96px));
-  background:
-    radial-gradient(70% 60% at 80% 0%, rgb(74 22 112 / 0.4), transparent 70%),
-    radial-gradient(90% 40% at 50% 100%, rgb(255 42 140 / 0.12), transparent 70%);
-}
+/* The city pages (LocalPage). The opening is the home hero's scene (HeroFrame); its heading is the
+   site's slab type rather than the home lockup, sized to the hero's copy column. */
 
 .heading {
-  max-width: 14em;
   margin: 0;
   font-family: var(--hero-font-display), "Arial Black", sans-serif;
-  font-size: clamp(2.4rem, 7.6vw, 6.4rem);
+  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
   font-style: italic;
   font-weight: 900;
   line-height: 0.92;
@@ -23,30 +13,8 @@
   color: var(--ink);
 }
 
-/* Phones: the art (PhoneArt) sits above the heading, so the opening starts just under the header. */
-@media (max-width: 959px) {
-  .intro {
-    padding-top: clamp(96px, 14vh, 128px);
-  }
-}
-
-/* Beside the art (HorizonArt), the heading keeps to the left side, a size down. */
-@media (min-width: 960px) {
-  .heading {
-    max-width: 58%;
-    font-size: clamp(2.4rem, 5.2vw, 5rem);
-  }
-}
-
 .accent {
   color: var(--horizon-core);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: clamp(28px, 4vh, 40px);
 }
 
 /* Why work with me: numbered points on hairlines, two across on wide screens. */

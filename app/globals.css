@@ -132,6 +132,12 @@ body {
    bottom of the screen to the top; below it is the new page, above it the old one. The old and new
    screens are the browser's root snapshots, cut along the line; the line is .page-wipe's own
    snapshot group, which rises with the cut and draws its glow as a gradient (never a blur). */
+/* Full page loads between the site's pages (a typed or bookmarked URL, the 404) get the same wipe
+   from the browser itself, where it supports cross-page view transitions. */
+@view-transition {
+  navigation: auto;
+}
+
 :root {
   --wipe-duration: 640ms;
   --wipe-ease: cubic-bezier(0.7, 0, 0.25, 1);
