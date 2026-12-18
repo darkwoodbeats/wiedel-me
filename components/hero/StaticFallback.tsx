@@ -251,8 +251,8 @@ const SPARKS: [number, number, number][] = [
 
 /**
  * The cube in its glass sphere at unit radius, centered on 0,0: scale it into place with a
- * transform. Drawn richly enough to stand in for the 3D scene: the glass's rim light and
- * highlight, the horizon reflected in its lower half, the cube's faces shaded with lit edges and
+ * transform. Drawn richly enough to stand in for the 3D scene: the glass's tint and rim light,
+ * the horizon reflected in its lower half, the cube's faces shaded with lit edges and
  * corner glints, and the W mark cut into every face that shows. Also the city pages' art
  * (site/HorizonArt.tsx). `idPrefix` keeps its gradient ids apart when two are on one page.
  */
@@ -263,7 +263,7 @@ export function Orb({ idPrefix }: { idPrefix: string }) {
     <>
       <defs>
         <linearGradient id={id("rim")} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#62f2ff" />
+          <stop offset="0" stopColor="#7fb4d0" />
           <stop offset="0.5" stopColor="#b98cff" />
           <stop offset="1" stopColor="#ff3cb0" />
         </linearGradient>
@@ -290,9 +290,9 @@ export function Orb({ idPrefix }: { idPrefix: string }) {
           <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
         <radialGradient id={id("glint")}>
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.3" stopColor="#62f2ff" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#62f2ff" stopOpacity="0" />
+          <stop offset="0" stopColor="#e6f6ff" stopOpacity="0.8" />
+          <stop offset="0.3" stopColor="#7fc6dc" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#7fc6dc" stopOpacity="0" />
         </radialGradient>
         <clipPath id={id("inside")}>
           <circle r={1} />
@@ -330,8 +330,8 @@ export function Orb({ idPrefix }: { idPrefix: string }) {
                 points={mark}
                 fill="#030108"
                 fillOpacity={0.85}
-                stroke="#62f2ff"
-                strokeOpacity={0.4}
+                stroke="#9fb8d6"
+                strokeOpacity={0.22}
                 strokeWidth={1}
                 vectorEffect="non-scaling-stroke"
                 strokeLinejoin="round"
@@ -340,9 +340,9 @@ export function Orb({ idPrefix }: { idPrefix: string }) {
             <polygon
               points={points}
               fill="none"
-              stroke="#62f2ff"
-              strokeOpacity={0.55}
-              strokeWidth={1.2}
+              stroke="#9fb8d6"
+              strokeOpacity={0.3}
+              strokeWidth={1}
               vectorEffect="non-scaling-stroke"
               strokeLinejoin="round"
             />
@@ -353,19 +353,9 @@ export function Orb({ idPrefix }: { idPrefix: string }) {
         <circle key={i} cx={x} cy={y} r={0.045} fill={url("glint")} />
       ))}
 
-      {/* The glass over it all: its tint, a long highlight at the upper left, a small one lower right, the rim. */}
+      {/* The glass over it all: its tint, then the rim. */}
       <circle r={1} fill={url("glass")} />
-      <path
-        d="M -0.78 -0.36 A 0.86 0.86 0 0 1 -0.3 -0.8"
-        fill="none"
-        stroke="#ffffff"
-        strokeOpacity={0.55}
-        strokeWidth={2.5}
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-      />
-      <ellipse cx={0.6} cy={0.62} rx={0.07} ry={0.03} transform="rotate(-40 0.6 0.62)" fill="#ffffff" fillOpacity={0.5} />
-      <circle r={1} fill="none" stroke={url("rim")} strokeOpacity={0.9} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+      <circle r={1} fill="none" stroke={url("rim")} strokeOpacity={0.75} strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
 
       {SPARKS.map(([x, y, r], i) => (
         <circle key={i} cx={x} cy={y} r={r} fill="#ffc2ea" fillOpacity={0.8} />
