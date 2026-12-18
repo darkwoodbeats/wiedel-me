@@ -70,6 +70,9 @@ figure must be read at a glance by a client (prices in a long table), Mona Sans 
   with the extrusion `drop-shadow(0.012em 0.012em 0 #ff5cc0) drop-shadow(0.024em 0.03em 0 #4a1670)
   drop-shadow(0.02em 0.026em 0 #1c0729) drop-shadow(0 0.02em 0.24em rgb(255 42 140 / 0.3))`. Pad the box so the
   italic's overhang isn't clipped. One chrome title per view; section heads are the display face set plain.
+- **Brush script after a title** ("Since 2016", "for you.", "done."): it always touches the last word, its first stroke
+  overlapping that word's last letter a little, the way ".me" crosses the foot of the L in the wordmark. Never a gap
+  between the two faces, at any width. After a multi-line title it trails the last line (`ChromeHeading`).
 - **Eyebrow**: mono caps, 11px, `letter-spacing: 0.3em`, cyan, behind a 28 to 32px lit rule (1px, `box-shadow: 0 0 8px`).
   A dimmed `//` separates parts: `TODAY // SUNDAY, DECEMBER 6`.
 - **HUD rule**: a hairline that's brightest at its ends: `linear-gradient(90deg, hairline, transparent 35%,
