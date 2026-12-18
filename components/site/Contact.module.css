@@ -259,13 +259,13 @@ section.contact {
 }
 
 /*
- * All three lit: the meter turns from cyan to a greener cyan, so a finished form reads as "good to
+ * All three lit: the meter turns from cyan to neon green, so a finished form reads as "good to
  * go". Pink reads as an error here, so it stays out of the meter.
  */
 .meter[data-ready] i {
-  border-color: #4dffc8;
-  background: #4dffc8;
-  box-shadow: 0 0 12px rgb(77 255 200 / 0.8);
+  border-color: #45ff96;
+  background: #45ff96;
+  box-shadow: 0 0 12px rgb(69 255 150 / 0.8);
 }
 
 /* ---------- The form ---------- */

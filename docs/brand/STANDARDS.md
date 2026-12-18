@@ -42,7 +42,7 @@ The night palette from the site (`app/globals.css`). Dark is the brand; print is
 | `--faint` | `rgba(228, 218, 255, 0.56)` | Labels, metadata. 0.56 is the lowest that still reads at 4.5:1 on the void; don't go fainter for text |
 | `--hairline` | `rgba(228, 218, 255, 0.14)` | Borders and rules |
 | `--cyan` / cyan deep | `#62f2ff` / `#38e8ff` | Eyebrows, focus, the brush script, "good" |
-| ready | `#4dffc8` | A greener cyan for "done, good to go" (the contact form's meter when every field is filled). Never pink for a finished state: it reads as an error |
+| ready | `#45ff96` | Neon green, clearly apart from cyan, for "done, good to go" (the contact form's meter when every field is filled). Never pink for a finished state: it reads as an error |
 | `--magenta` | `#ff5cc0` | Extrusion edge, button bracket, "costs more" |
 | `--horizon` / core | `#ff2a8c` / `#ffc2ea` | The glowing horizon line, alerts that need a person |
 | `--halo` / sky low | `#4a1670` / `#1c0729` | Violet haze and depth |
