@@ -41,7 +41,14 @@ export const viewport: Viewport = {
 // new page opens at its top instead of visibly scrolling there from the old page's position.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={heroFontVariables} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className={heroFontVariables}
+      data-scroll-behavior="smooth"
+      // The browser's default, set inline: React leaves the whole-screen snapshot alone only when the
+      // root has its own name, and the page-change wipe (globals.css) cuts that snapshot.
+      style={{ viewTransitionName: "root" }}
+    >
       {/* Google Tag Manager (GA4 lives inside the container); loads after the page hydrates. */}
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body>
@@ -50,6 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <Footer />
+        {/* The horizon line of the page-change wipe (globals.css). Empty and transparent at rest. */}
+        <div className="page-wipe" aria-hidden="true" />
       </body>
     </html>
   );

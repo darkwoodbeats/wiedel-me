@@ -127,3 +127,102 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Page changes: the horizon wipe (app/template.tsx starts it). A neon horizon line rises from the
+   bottom of the screen to the top; below it is the new page, above it the old one. The old and new
+   screens are the browser's root snapshots, cut along the line; the line is .page-wipe's own
+   snapshot group, which rises with the cut and draws its glow as a gradient (never a blur). */
+:root {
+  --wipe-duration: 640ms;
+  --wipe-ease: cubic-bezier(0.7, 0, 0.25, 1);
+}
+
+.page-wipe {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -60px;
+  height: 120px;
+  pointer-events: none;
+  view-transition-name: page-wipe;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: var(--wipe-duration);
+  animation-timing-function: var(--wipe-ease);
+  animation-fill-mode: both;
+}
+
+::view-transition-old(root) {
+  animation-name: wipe-old;
+}
+
+::view-transition-new(root) {
+  animation-name: wipe-new;
+}
+
+::view-transition-group(page-wipe) {
+  z-index: 10;
+  animation: wipe-line var(--wipe-duration) var(--wipe-ease) both;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(255 42 140 / 0.08) 30%,
+    rgb(255 42 140 / 0.45) 47%,
+    var(--horizon-core) 49.2%,
+    #fff 50%,
+    var(--horizon-core) 50.8%,
+    rgb(255 42 140 / 0.45) 53%,
+    rgb(255 42 140 / 0.08) 70%,
+    transparent 100%
+  );
+}
+
+::view-transition-old(page-wipe),
+::view-transition-new(page-wipe) {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes wipe-old {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes wipe-new {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The group's transform is also its placement (top left of the screen), so the keyframes carry the
+   whole position: the line (the band's middle, 60px down) from the bottom edge to the top edge. */
+@keyframes wipe-line {
+  from {
+    transform: translateY(calc(100vh - 60px));
+  }
+  to {
+    transform: translateY(-60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  ::view-transition-group(page-wipe) {
+    display: none;
+  }
+}
