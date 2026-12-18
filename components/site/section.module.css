@@ -162,9 +162,14 @@
   width: fit-content;
 }
 
+/*
+ * Like the wordmark's ".me" over the foot of the L: the script's first stroke always overlaps the
+ * last letter a little, never leaving a gap. The margin cancels the script's 0.4em left padding
+ * (room for its loops) and then pulls it about 0.2em further, into the letter.
+ */
 .trailLast .script {
   grid-area: 2 / 2;
-  margin-left: -0.12em;
+  margin-left: -0.6em;
 }
 
 .lede {

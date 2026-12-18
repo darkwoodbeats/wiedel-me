@@ -29,10 +29,12 @@ export function ChromeHeading({
   className?: string;
 }) {
   const last = title[title.length - 1];
+  // A script after several lines always trails the last one, so it touches that word at every width.
+  const trail = trailLast || title.length > 1;
   return (
     <FitHeading
       id={id}
-      className={`${s.heading} ${s.chrome} ${title.length === 1 ? s.single : ""} ${trailLast ? s.trailLast : ""} ${className}`}
+      className={`${s.heading} ${s.chrome} ${title.length === 1 ? s.single : ""} ${trail ? s.trailLast : ""} ${className}`}
     >
       {title.slice(0, -1).map((line) => (
         <span key={line} className={s.line}>
