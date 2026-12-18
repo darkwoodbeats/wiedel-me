@@ -37,16 +37,30 @@ export function HorizonArt({ art }: { art?: "orb" | "wave" }) {
   );
 }
 
-function OrbArt() {
+/**
+ * The same object for phones, in the page's flow above the heading (HorizonArt's own copy is for
+ * wide screens, beside the heading), standing on a short horizon of its own, the way the home
+ * page's phone hero puts the orb above its horizon.
+ */
+export function PhoneArt({ art }: { art: "orb" | "wave" }) {
+  return (
+    <div className={styles.phoneArt} data-art={art} aria-hidden="true">
+      {art === "orb" ? <OrbArt idPrefix="horizon-orb-phone" /> : <WaveArt idPrefix="horizon-wave-phone" />}
+    </div>
+  );
+}
+
+function OrbArt({ idPrefix = "horizon-orb" }: { idPrefix?: string }) {
   return (
     <svg viewBox="-1.25 -1.25 2.5 2.5" className={styles.svg}>
-      <Orb idPrefix="horizon-orb" />
+      <Orb idPrefix={idPrefix} />
     </svg>
   );
 }
 
 /** An outrun sun, cut by dark bands toward its foot, with neon equalizer bars rising in front of it. */
-function WaveArt() {
+function WaveArt({ idPrefix = "horizon-wave" }: { idPrefix?: string }) {
+  const id = (name: string) => `${idPrefix}-${name}`;
   const width = 600;
   const base = 400;
   const gap = 8;
@@ -56,28 +70,28 @@ function WaveArt() {
   return (
     <svg viewBox={`0 0 ${width} ${base}`} className={styles.svg}>
       <defs>
-        <linearGradient id="horizon-sun" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={id("sun")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffc2ea" />
           <stop offset="0.55" stopColor="#ff5cc0" />
           <stop offset="1" stopColor="#ff2a8c" />
         </linearGradient>
-        <linearGradient id="horizon-bar" x1="0" y1="1" x2="0" y2="0">
+        <linearGradient id={id("bar")} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor="#38e8ff" />
           <stop offset="0.7" stopColor="#62f2ff" />
           <stop offset="1" stopColor="#ffffff" />
         </linearGradient>
         {/* The sun's glow is a gradient, not a filter (STANDARDS: glows are gradients). */}
-        <radialGradient id="horizon-sun-glow">
+        <radialGradient id={id("sun-glow")}>
           <stop offset="0.6" stopColor="#ff2a8c" stopOpacity="0.45" />
           <stop offset="1" stopColor="#ff2a8c" stopOpacity="0" />
         </radialGradient>
-        <clipPath id="horizon-sun-clip">
+        <clipPath id={id("sun-clip")}>
           <circle cx={width / 2} cy={sunY} r={sunR} />
         </clipPath>
       </defs>
-      <circle cx={width / 2} cy={sunY} r={sunR * 1.35} fill="url(#horizon-sun-glow)" />
-      <g clipPath="url(#horizon-sun-clip)">
-        <circle cx={width / 2} cy={sunY} r={sunR} fill="url(#horizon-sun)" />
+      <circle cx={width / 2} cy={sunY} r={sunR * 1.35} fill={`url(#${id("sun-glow")})`} />
+      <g clipPath={`url(#${id("sun-clip")})`}>
+        <circle cx={width / 2} cy={sunY} r={sunR} fill={`url(#${id("sun")})`} />
         {/* The bands: night-colored stripes that thicken toward the horizon, inside the sun only. */}
         {[0.5, 0.6, 0.69, 0.77, 0.84, 0.9, 0.95].map((y, i) => (
           <rect key={y} x={0} y={base * y} width={width} height={2.5 + i * 2.4} fill="#12051c" />
@@ -93,7 +107,7 @@ function WaveArt() {
               y={base - height}
               width={barWidth}
               height={height}
-              fill="url(#horizon-bar)"
+              fill={`url(#${id("bar")})`}
               style={{ animationDelay: `${(i * 137) % 900}ms` }}
               className={styles.bar}
             />

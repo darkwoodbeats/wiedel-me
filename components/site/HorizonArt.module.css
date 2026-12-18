@@ -65,6 +65,35 @@
   }
 }
 
+/* Phones: the object above the heading, on a short horizon of its own. Wide screens use .object. */
+.phoneArt {
+  position: relative;
+  width: min(62vw, 300px);
+  margin: 0 auto clamp(28px, 5vh, 44px);
+  padding-bottom: 14px;
+}
+
+.phoneArt[data-art="wave"] {
+  width: min(78vw, 360px);
+}
+
+.phoneArt::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff2a8c 20%, var(--horizon-core) 50%, #ff2a8c 80%, transparent);
+  box-shadow: 0 0 12px rgb(255 42 140 / 0.8);
+}
+
+@media (min-width: 960px) {
+  .phoneArt {
+    display: none;
+  }
+}
+
 .svg {
   display: block;
   width: 100%;
@@ -72,7 +101,36 @@
   overflow: visible;
 }
 
-.object[data-art="orb"] .svg {
+.object[data-art="orb"] /* Phones: the object above the heading, on a short horizon of its own. Wide screens use .object. */
+.phoneArt {
+  position: relative;
+  width: min(62vw, 300px);
+  margin: 0 auto clamp(28px, 5vh, 44px);
+  padding-bottom: 14px;
+}
+
+.phoneArt[data-art="wave"] {
+  width: min(78vw, 360px);
+}
+
+.phoneArt::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff2a8c 20%, var(--horizon-core) 50%, #ff2a8c 80%, transparent);
+  box-shadow: 0 0 12px rgb(255 42 140 / 0.8);
+}
+
+@media (min-width: 960px) {
+  .phoneArt {
+    display: none;
+  }
+}
+
+.svg {
   filter: drop-shadow(0 0 30px rgb(74 22 112 / 0.8));
 }
 
@@ -101,4 +159,13 @@
   .bar {
     animation: none;
   }
+}
+
+/* The orb's drawing leaves room around the bubble for its halo, so its horizon rises to meet the bubble's foot. */
+.phoneArt[data-art="orb"] {
+  padding-bottom: 0;
+}
+
+.phoneArt[data-art="orb"]::after {
+  bottom: 9%;
 }

@@ -23,6 +23,13 @@
   color: var(--ink);
 }
 
+/* Phones: the art (PhoneArt) sits above the heading, so the opening starts just under the header. */
+@media (max-width: 959px) {
+  .intro {
+    padding-top: clamp(96px, 14vh, 128px);
+  }
+}
+
 /* Beside the art (HorizonArt), the heading keeps to the left side, a size down. */
 @media (min-width: 960px) {
   .heading {

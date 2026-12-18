@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import hero from "@/components/hero/OutrunHero.module.css";
 import { BookCallLink } from "@/components/site/BookCallLink";
-import { HorizonArt } from "@/components/site/HorizonArt";
+import { HorizonArt, PhoneArt } from "@/components/site/HorizonArt";
 import { Contact } from "@/components/site/Contact";
 import { Reveal } from "@/components/site/Reveal";
 import { Services } from "@/components/site/Services";
@@ -30,6 +30,7 @@ export default function Music() {
         <section className={styles.intro} aria-labelledby="music-title">
           <HorizonArt art="wave" />
           <Reveal className={s.container}>
+            <PhoneArt art="wave" />
             <p className={s.eyebrow}>{musicIntro.eyebrow}</p>
             <h1 id="music-title" className={styles.heading}>
               {musicIntro.heading.lead} <span className={styles.accent}>{musicIntro.heading.accent}</span>
