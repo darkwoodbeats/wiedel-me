@@ -80,8 +80,10 @@
 .phoneArt::after {
   content: "";
   position: absolute;
-  left: -20%;
-  right: -20%;
+  /* Wider than the art, never wider than the screen. */
+  left: 50%;
+  width: min(140%, 100vw);
+  transform: translateX(-50%);
   bottom: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, #ff2a8c 20%, var(--horizon-core) 50%, #ff2a8c 80%, transparent);
@@ -116,8 +118,10 @@
 .phoneArt::after {
   content: "";
   position: absolute;
-  left: -20%;
-  right: -20%;
+  /* Wider than the art, never wider than the screen. */
+  left: 50%;
+  width: min(140%, 100vw);
+  transform: translateX(-50%);
   bottom: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, #ff2a8c 20%, var(--horizon-core) 50%, #ff2a8c 80%, transparent);
