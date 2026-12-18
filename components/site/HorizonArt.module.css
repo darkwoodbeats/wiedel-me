@@ -1,0 +1,104 @@
+/*
+ * The hero's world under a plain-type page opening (HorizonArt.tsx). The opening section sets
+ * --floor-height and pads its foot by it, so the copy stays above the horizon.
+ */
+.world {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The violet sky warming to pink just above the horizon. */
+.world::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--floor-height);
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgb(255 42 140 / 0.16));
+}
+
+.floor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--floor-height);
+  background: linear-gradient(180deg, #2a0824, #0a0410 40%, var(--bg));
+}
+
+.horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--floor-height);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff2a8c 12%, var(--horizon-core) 50%, #ff2a8c 88%, transparent);
+  box-shadow:
+    0 0 12px rgb(255 42 140 / 0.9),
+    0 0 40px rgb(255 42 140 / 0.5);
+}
+
+/* The object stands on the horizon in the space beside the heading. Phones keep only the floor. */
+.object {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--floor-height) - 2px);
+  display: none;
+}
+
+.object[data-art="orb"] {
+  width: min(36vw, 520px);
+  bottom: calc(var(--floor-height) + 24px);
+}
+
+.object[data-art="wave"] {
+  width: min(40vw, 560px);
+}
+
+@media (min-width: 960px) {
+  .object {
+    display: block;
+  }
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.object[data-art="orb"] .svg {
+  filter: drop-shadow(0 0 30px rgb(74 22 112 / 0.8));
+}
+
+.bars {
+  opacity: 0.92;
+}
+
+/* Each bar pulses from its foot on its own beat. */
+.bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: pulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scaleY(0.55);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

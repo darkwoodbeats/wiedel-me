@@ -44,9 +44,13 @@ export function HeroCanvasLoader() {
 
   if (support === "pending") return null;
   if (support === "none") return <StaticFallback />;
+  // The drawing is the poster while three.js loads; the canvas (opaque) fades in over it.
   return (
-    <WebGLBoundary>
-      <HeroCanvas />
-    </WebGLBoundary>
+    <>
+      <StaticFallback />
+      <WebGLBoundary>
+        <HeroCanvas />
+      </WebGLBoundary>
+    </>
   );
 }

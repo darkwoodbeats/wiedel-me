@@ -9,6 +9,8 @@ export interface ContactCopy {
    */
   chrome?: { title: string[]; script: string };
   body: string;
+  /** The role under Caleb's name beside the form. Defaults to "Web engineer, Owner". */
+  role?: string;
   /** Small line under the booking option, e.g. where the work happens. */
   footnote: string;
   /** Choices for the "What can I help with?" dropdown. */
@@ -58,6 +60,7 @@ export const homeContact: ContactCopy = {
 export const musicContact: ContactCopy = {
   label: "Let’s talk",
   heading: "Let’s make some noise.",
+  role: "DJ, Producer",
   chrome: { title: ["Make", "some"], script: "noise." },
   body: "Tell me the date, the venue, or the project, and I’ll get back to you with availability and a quote.",
   footnote: "DJ · Lessons · Recording · Mixing · Mastering",

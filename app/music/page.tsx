@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import hero from "@/components/hero/OutrunHero.module.css";
 import { BookCallLink } from "@/components/site/BookCallLink";
+import { HorizonArt } from "@/components/site/HorizonArt";
 import { Contact } from "@/components/site/Contact";
 import { Reveal } from "@/components/site/Reveal";
 import { Services } from "@/components/site/Services";
@@ -27,6 +28,7 @@ export default function Music() {
       </StickyHeader>
       <main id="main" tabIndex={-1}>
         <section className={styles.intro} aria-labelledby="music-title">
+          <HorizonArt art="wave" />
           <Reveal className={s.container}>
             <p className={s.eyebrow}>{musicIntro.eyebrow}</p>
             <h1 id="music-title" className={styles.heading}>

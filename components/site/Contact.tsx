@@ -66,7 +66,7 @@ export function Contact({ copy, num }: { copy: ContactCopy; num?: string }) {
                 <img src="/img/CalebWiedel_192.webp" alt="" width={56} height={56} loading="lazy" className={styles.avatar} />
                 <p>
                   <strong>Caleb Wiedel</strong>
-                  <span className={styles.role}>Web engineer, Owner</span>
+                  <span className={styles.role}>{copy.role ?? "Web engineer, Owner"}</span>
                   <span>{copy.footnote}</span>
                 </p>
               </div>

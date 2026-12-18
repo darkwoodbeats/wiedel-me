@@ -2,6 +2,7 @@ import Link from "next/link";
 import hero from "@/components/hero/OutrunHero.module.css";
 import { BookCallLink } from "@/components/site/BookCallLink";
 import { Contact } from "@/components/site/Contact";
+import { HorizonArt } from "@/components/site/HorizonArt";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/SectionHead";
 import { CarePlan, Process, Services } from "@/components/site/Services";
@@ -30,6 +31,7 @@ export function LocalPage({ copy }: { copy: LocalPageCopy }) {
       </StickyHeader>
       <main id="main" tabIndex={-1}>
         <section className={styles.intro} aria-labelledby="local-title">
+          <HorizonArt art="orb" />
           <Reveal className={s.container}>
             <p className={s.eyebrow}>{copy.intro.eyebrow}</p>
             <h1 id="local-title" className={styles.heading}>
